@@ -9,6 +9,7 @@ This directory centralizes the technical documentation for the resume generator 
 - [Dependencies and libraries](./dependencias.md)
 - [Backup (save and restore)](./import-export-json.md)
 - [Tailor a resume to a job (AI)](./ia-adaptacao-vaga.md)
+- [How AI was used to build this project (pt-BR)](./uso-de-ia.md)
 - [ATS readiness](./ats.md)
 
 ## Scope
