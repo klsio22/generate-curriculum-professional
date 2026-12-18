@@ -22,9 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-# Claude Code (skills e configurações locais)
-.claude/
-specs/
+# Claude Code: skills e referências do projeto são versionadas; worktrees e configurações locais, não
+.claude/*
+!.claude/skills/
+!.claude/references/
+.claude/settings.local.json
 
 # Cursor (regras e configurações locais)
 .cursor/
