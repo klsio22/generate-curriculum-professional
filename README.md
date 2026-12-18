@@ -2,6 +2,8 @@
 
 > **Web application for creating, editing, and exporting professional resumes in ABNT format**, with real-time preview and PDF export.
 
+[![CI](https://github.com/klsio22/generate-curriculum-professional/actions/workflows/ci.yml/badge.svg)](https://github.com/klsio22/generate-curriculum-professional/actions/workflows/ci.yml)
+
 🚀 **Live demo:** [generate-curriculum-professional.vercel.app](https://generate-curriculum-professional.vercel.app/)
 
 ---
@@ -71,7 +73,12 @@ npm run preview
 npm test          # run unit tests once
 npm run test:watch
 npm run lint
+npx tsc -b        # typecheck
 ```
+
+### **Continuous integration**
+
+Every pull request and every push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on GitHub Actions: `npm ci`, typecheck (`tsc -b`), lint, tests and build, on the Node version in [`.nvmrc`](.nvmrc). A pull request is ready to merge only when this check is green.
 
 ---
 
