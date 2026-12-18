@@ -48,7 +48,8 @@ Vitest .................... Unit tests
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/curriculum-generator.git
+git clone https://github.com/klsio22/generate-curriculum-professional.git
+cd generate-curriculum-professional
 
 # Install dependencies
 npm install
@@ -186,7 +187,7 @@ Each feature started as a written plan in [`specs/`](specs/README.md) (context, 
 
 ## **📄 License**
 
-MIT © 2024 Klesio
+[MIT](LICENSE) © 2024 Klesio
 
 ---
 
