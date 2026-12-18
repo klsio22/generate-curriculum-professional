@@ -32,7 +32,7 @@ const RuleItem = ({ rule }: { rule: AtsRuleResult }) => {
       {rule.issues.length > 0 && (
         <ul className="mt-2 list-disc space-y-1 pl-11 text-sm text-gray-700">
           {rule.issues.map((issue) => (
-            <li key={`${issue.key}-${JSON.stringify(issue.params ?? {})}`}>{t(`ats.issue_${issue.key}`, issue.params)}</li>
+            <li key={`${issue.key}-${JSON.stringify(issue.params ?? {})}`}>{t(`ats.issue_${issue.key}`, issue.params ?? {})}</li>
           ))}
         </ul>
       )}

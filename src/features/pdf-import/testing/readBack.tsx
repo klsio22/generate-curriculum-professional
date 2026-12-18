@@ -12,7 +12,6 @@ import { parseResume } from '../parseResume';
 export const initPdfI18n = () =>
   i18next.use(initReactI18next).init({
     lng: 'pt-BR',
-    showSupportNotice: false,
     resources: { 'pt-BR': { translation: ptBR }, en: { translation: en } },
   });
 
