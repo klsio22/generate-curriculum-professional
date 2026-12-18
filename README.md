@@ -171,6 +171,12 @@ vercel --prod
 
 ---
 
+## **🤖 Development Process**
+
+Each feature started as a written plan in [`specs/`](specs/README.md) (context, decisions, small tasks with acceptance criteria), then a branch and a reviewed pull request. AI coding assistants helped plan, implement and test, under the project rules in [`.claude/skills/`](.claude/skills/); every change was reviewed and merged by the author. Details (in Portuguese): [docs/uso-de-ia.md](docs/uso-de-ia.md).
+
+---
+
 ## **📄 License**
 
 MIT © 2024 Klesio
