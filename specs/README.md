@@ -15,7 +15,8 @@ Antes de continuar qualquer trabalho, leia o [HANDOFF.md](HANDOFF.md), que regis
 | Funções que montam JSX dentro dos componentes | [code-structure-plan.md](code-structure-plan.md) | no próprio plano | Concluído | commits direto na `main` (`1f0f64a`, `cb8a043`, `a1e8b8f`) |
 | Verificação de ATS | [ats-check-plan.md](ats-check-plan.md) | no próprio plano | Concluído | [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15) |
 | Organização por camadas (versão leve) | [architecture-plan.md](architecture-plan.md) | no próprio plano | Planejado, nada feito | — |
-| CI com GitHub Actions | — | — | Em revisão | `ci/github-actions` |
+| CI com GitHub Actions | — | — | Concluído | [#17](https://github.com/klsio22/generate-curriculum-professional/pull/17) |
+| Acabamento do repositório (README, licença, prints, dependências) | | | Em revisão | `chore/repo-polish` |
 | Registro do uso de IA e versionamento das specs | — | — | Concluído | [#16](https://github.com/klsio22/generate-curriculum-professional/pull/16) |
 
 Os itens que ficaram em aberto dentro de planos concluídos estão listados em [HANDOFF.md](HANDOFF.md), na seção "Próximos passos".
