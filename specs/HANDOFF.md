@@ -2,15 +2,22 @@
 
 Passagem de bastão entre sessões e agentes. Leia antes de começar e registre aqui o fim de cada tarefa.
 
-Atualizado em 2026-12-18.
+Atualizado em 2026-12-19.
 
 ## Agora
 
 - A `main` tem todas as funcionalidades dos planos marcados como concluídos em [README.md](README.md). A última foi a verificação de ATS ([#15](https://github.com/klsio22/generate-curriculum-professional/pull/15)), seguida do registro do uso de IA ([#16](https://github.com/klsio22/generate-curriculum-professional/pull/16)) e do CI ([#17](https://github.com/klsio22/generate-curriculum-professional/pull/17)).
 - O acabamento do repositório entrou pelo [#18](https://github.com/klsio22/generate-curriculum-professional/pull/18). O CI passou na `main`.
 - O PR `docs/specs-folders` (specs em pastas numeradas) está aberto para revisão.
+- As pendências foram reunidas na [spec 008](008-pending-items/spec.md), que será executada numa branch nova. A 007 foi descartada.
 
 ## Tarefas
+
+### Spec 008 e revisão das specs (`docs/specs-folders`): CONCLUÍDA
+
+- **Feito:** criada a [spec 008](008-pending-items/spec.md) com as pendências das specs 001 a 007 e a tradução da documentação para inglês (rascunho em português, passa para inglês na execução). A [007](007-architecture-layers/spec.md) foi marcada como descartada, porque a estrutura de pastas já foi reorganizada. O título da [005](005-code-structure/spec.md) perdeu o "Plano (futuro):". O índice ([README.md](README.md)) foi atualizado.
+- **Decidido pelo autor:** toda a documentação do projeto fica em inglês; planos são escritos em português para revisão e passam para inglês na execução.
+- **Falta:** executar a 008 numa branch nova e responder às duas decisões em aberto dela.
 
 ### Specs em pastas numeradas (`docs/specs-folders`): CONCLUÍDA (aguardando revisão no PR)
 
@@ -46,8 +53,5 @@ Atualizado em 2026-12-18.
 
 Pendências que sobraram dos planos concluídos:
 
-- [ ] `index.html` com `lang="en"` fixo; deveria acompanhar o idioma escolhido ([001/todo.md](001-ai-job-tailoring/todo.md)).
-- [ ] Testar "Adaptar para vaga" e "Corrigir com a IA" do ATS com uma chave real de IA ([001/todo.md](001-ai-job-tailoring/todo.md), [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15)).
-- [ ] Preview com visualizador próprio (`pdfjs-dist`) em vez do visualizador do navegador ([004/todo.md](004-ai-refine/todo.md)).
-- [ ] Organização por camadas, tarefas A1 a A5 ([007/spec.md](007-architecture-layers/spec.md)).
+- [ ] Pendências dos planos concluídos e documentação em inglês: [spec 008](008-pending-items/spec.md).
 - [ ] Padrões do repositório: `CONTRIBUTING.md`, templates de PR e de issue, Dependabot e cobertura de testes no CI.

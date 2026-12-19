@@ -1,6 +1,6 @@
 # Plano: organização por camadas (versão leve)
 
-Status: planejada, nada feito (tarefas A1 a A5 neste arquivo).
+Status: descartada em 2026-12-19: a estrutura de pastas já foi reorganizada e a spec não é mais necessária. As pendências restantes estão na [008](../008-pending-items/spec.md).
 
 Anotado em 2026-11-18, a partir do modelo de arquitetura que o usuário colou (domain / application / infrastructure / presentation, `index.ts` como API pública do módulo). Nada foi mudado ainda.
 
