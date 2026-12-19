@@ -34,6 +34,7 @@ The rules are versioned in [`.claude/skills/`](../.claude/skills/), as instructi
 | `git-worktree` | Worktrees only inside `.claude/worktrees/`, without mixing branches |
 | `commit` | Commits split by topic, only when the author asks |
 | `open-pr` | PR title equal to the branch name, and a description with the tests that were run |
+| `english-only` | Docs, specs, commits and PRs in English; plans drafted in Portuguese for review, then switched to English |
 
 The [definition of done](../.claude/references/definition-of-done.md) applies to every change: acceptance criteria met, tests passing, clean lint and updated docs.
 

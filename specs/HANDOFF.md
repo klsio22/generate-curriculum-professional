@@ -18,6 +18,7 @@ Updated on 2026-12-19.
 - **Done:** specs 001 to 008, [README.md](README.md) and this handoff translated into English (P6 of spec 008). The Portuguese named files in `docs/` were renamed (`architecture.md`, `components.md`, `dependencies.md`, `ai-job-tailoring.md`, `pdf-import.md`, `ai-usage.md`) and the links in the README, docs, specs and the `no-code-comments` skill were fixed (P7). `docs/ai-usage.md` was translated, and the docs index gained the PDF import page. The `open-pr` skill now writes PR descriptions in English (P8). While translating, the finished tasks T0 to T9 of 001 were checked off, the 005 item in 004's `todo.md` was closed and the title of 006 was fixed (part of P2). Spec 007 got a "Why it was not done" section.
 - **Decided by the author:** all project documentation is in English; plans are drafted in Portuguese for review and switched to English when execution starts. Spec 007 is kept as a record, not deleted.
 - **Verified:** no relative link in `specs/`, `docs/` or the README points to a missing file; no reference to the old doc names is left.
+- **Language skills:** new project skill `.claude/skills/english-only` (docs, specs, commits and PRs in English) and a global skill `pr-in-english` in `~/.claude/skills` (linked in `~/.copilot/skills`), so PRs are in English in every repository.
 - **Left:** the rest of P2 (review checkpoints in 001's and 002's `todo.md`, which need the author's confirmation), P3 and P4 on a new branch, and P5 (author's test with a real key).
 
 ### Spec 008 and spec review (`docs/specs-folders`): DONE

@@ -39,6 +39,8 @@ Not a conventional-commit sentence, not translated, not "Feature/ai job tailorin
 
 ## Body
 
+The language rule comes from the global skill `pr-in-english` and the project skill `english-only`.
+
 In English, like all project documentation (PRs up to #18 were written in Portuguese; leave them as they are). Build it from `git log main..HEAD` and `git diff main...HEAD --stat` (against the base from step 4):
 
 ```markdown
