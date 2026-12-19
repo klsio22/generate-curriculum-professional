@@ -1,42 +1,45 @@
-# Plano: pendências dos planos concluídos e documentação em inglês
+# Plan: pending items from the finished plans and English documentation
 
-Status: planejada, nada feito (tarefas P1 a P8 neste arquivo).
+Status: in progress (P1, P6, P7 and P8 done; P2 partly done; P3 to P5 open).
 
-Anotado em 2026-12-19. Junta numa spec só o que sobrou das specs 001 a 007. Este rascunho está em português para revisão; quando a execução começar, o arquivo passa para inglês, como toda a documentação do projeto.
+Noted on 2026-12-19. Gathers in one spec what was left from specs 001 to 007. Drafted in Portuguese for review and switched to English when execution started, like all the project's documentation.
 
-## Contexto
+## Context
 
-- As specs 001 a 006 estão concluídas, mas algumas tarefas feitas continuam com `[ ]`: T0 a T9 da 001 e itens dos `todo.md` da 001, da 002 e da 004.
-- A 007 (organização por camadas) foi descartada: a estrutura de pastas já foi reorganizada e ela não é mais necessária.
-- `index.html` tem `lang="en"` fixo e não acompanha o idioma escolhido no app.
-- O preview do PDF usa o visualizador do navegador dentro de um iframe: fundo escuro e sem controle de zoom e página.
-- As specs, o `specs/README.md`, o `HANDOFF.md` e o `docs/ai-usage.md` estão em português, e vários arquivos de `docs/` têm nome em português.
+- Specs 001 to 006 are done, but some finished tasks were still unchecked: T0 to T9 of 001 and items in the `todo.md` files of 001, 002 and 004.
+- Spec 007 (organization by layers) was not done: the folder structure had already been reorganized and it made no sense at this point of the project.
+- `index.html` has a fixed `lang="en"` and does not follow the language chosen in the app.
+- The PDF preview uses the browser's viewer inside an iframe: dark background and no zoom or page controls.
+- The specs, `specs/README.md`, `HANDOFF.md` and the AI usage doc were in Portuguese, and several files in `docs/` had Portuguese names.
 
-## Tarefas (branch sugerida: `chore/pending-items`)
+## Tasks
 
-### Arrumação das specs
+### Spec cleanup
 
-- [x] **P1 (XS)** Título da 005 sem "Plano (futuro):".
-- [ ] **P2 (S)** Marcar como feitas as tarefas concluídas da 001 (T0 a T9 e `todo.md`), da 002 e da 004 (`todo.md`), conferindo cada uma no código ou nos PRs. Tirar "Spec (próxima PR):" do título da 006.
+- [x] **P1 (XS)** Title of 005 without "Plano (futuro):" ("Plan (future):").
+- [~] **P2 (S)** Check off the finished tasks of 001 (T0 to T9 and `todo.md`), 002 and 004 (`todo.md`), confirming each one in the code or in the PRs. Remove "Spec (próxima PR):" ("Spec (next PR):") from the title of 006.
+  - Done during the translation: T0 to T9 of 001 (all checked in its `todo.md`), the 005 refactor item in 004's `todo.md`, and the 006 title.
+  - Still open: review checkpoints and the final checkpoint in 001's `todo.md`, and "User reviews and commits" in 002's `todo.md`. They need confirmation from the author, not only from the code.
 
-### Pendências do app
+### App pending items
 
-- [ ] **P3 (XS)** `document.documentElement.lang` acompanha o idioma escolhido (inicial e ao trocar). Verif.: teste; trocar o idioma e conferir o atributo no navegador.
-- [ ] **P4 (M)** Preview com visualizador próprio usando `pdfjs-dist` (já usado na importação): fundo claro (#F4F4F5), sombra na folha e pílula de zoom e página (- 100% + | Pág 1/2). Verif.: tsc, testes, comparar com o preview atual em captura de tela.
-- [ ] **P5 (usuário)** Testar "Adaptar para vaga" e "Corrigir com a IA" do ATS com uma chave real do OpenRouter.
+- [ ] **P3 (XS)** `document.documentElement.lang` follows the chosen language (on start and on change). Verif.: test; switch the language and check the attribute in the browser.
+- [ ] **P4 (M)** Preview with its own viewer using `pdfjs-dist` (already used in the import): light background (#F4F4F5), shadow on the page and a zoom and page pill (- 100% + | Page 1/2). Verif.: tsc, tests, compare with the current preview in a screenshot.
+- [ ] **P5 (user)** Test "Tailor to a job" and the ATS "Fix with AI" with a real OpenRouter key.
 
-### Documentação em inglês
+### English documentation
 
-- [ ] **P6 (M)** Traduzir para inglês as specs 001 a 008 (`spec.md` e `todo.md`), o `specs/README.md`, o `specs/HANDOFF.md` e o `docs/ai-usage.md`.
-- [ ] **P7 (S)** Renomear os arquivos de `docs/` com nome em português (`architecture.md`, `components.md`, `dependencies.md`, `ai-job-tailoring.md`, `pdf-import.md`, `ai-usage.md`) e corrigir os links. Depende da decisão abaixo.
-- [ ] **P8 (XS)** Skill `open-pr`: descrição do PR em inglês. Depende da decisão abaixo.
+- [x] **P6 (M)** Translate into English specs 001 to 008 (`spec.md` and `todo.md`), `specs/README.md`, `specs/HANDOFF.md` and the AI usage doc. App labels and quotes in Portuguese stay as they are, with the English text next to them.
+- [x] **P7 (S)** Rename the Portuguese named files in `docs/` and fix the links: `arquitetura.md` → `architecture.md`, `componentes.md` → `components.md`, `dependencias.md` → `dependencies.md`, `ia-adaptacao-vaga.md` → `ai-job-tailoring.md`, `importar-pdf.md` → `pdf-import.md`, `uso-de-ia.md` → `ai-usage.md`.
+- [x] **P8 (XS)** `open-pr` skill: PR description in English. Old PRs stay in Portuguese.
 
-## Decisões em aberto
+## Author decisions (2026-12-19)
 
-- Renomear os arquivos de `docs/` (P7) ou só traduzir o conteúdo?
-- A skill `open-pr` passa a pedir a descrição do PR em inglês (P8)? Os PRs antigos continuariam em português.
+- All project documentation is in English. Plans are drafted in Portuguese for review and switched to English when execution starts.
+- Rename the files in `docs/` (P7) and write PR descriptions in English (P8).
+- P6 to P8 were done on the `docs/specs-folders` branch, because `main` did not have the numbered spec folders yet. P3 and P4 go to a new branch.
 
-## Fora do escopo
+## Out of scope
 
-- Organização por camadas (007, descartada).
-- Padrões do repositório (`CONTRIBUTING.md`, templates, Dependabot, cobertura no CI): continuam em "Próximos passos" do handoff.
+- Organization by layers (007, not done).
+- Repository standards (`CONTRIBUTING.md`, templates, Dependabot, coverage in CI): they stay in the handoff's "Next steps".

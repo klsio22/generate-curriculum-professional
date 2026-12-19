@@ -1,85 +1,85 @@
-# Plano: componentizar a interface com Ant Design
+# Plan: build the interface from Ant Design components
 
-Status: OK, concluída no [#8](https://github.com/klsio22/generate-curriculum-professional/pull/8). Tarefas em [todo.md](todo.md).
+Status: OK, done in [#8](https://github.com/klsio22/generate-curriculum-professional/pull/8). Tasks in [todo.md](todo.md).
 
-## Visão geral
+## Overview
 
-Hoje cada tela monta `<button>`, `<input>`, `<label>`, `<select>` e `<textarea>` na mão, copiando as mesmas classes do Tailwind:
+Today every screen builds `<button>`, `<input>`, `<label>`, `<select>` and `<textarea>` by hand, copying the same Tailwind classes:
 
-| Arquivo | Linhas | `<button>` | `<input>` | `<label>` | `<select>` | `<textarea>` |
+| File | Lines | `<button>` | `<input>` | `<label>` | `<select>` | `<textarea>` |
 |---|---|---|---|---|---|---|
 | `cv-editor/CVForm.tsx` | 570 | 8 | 27 | 35 | 0 | 8 |
 | `ai/AISettingsModal.tsx` | 460 | 6 | 6 | 7 | 1 | 0 |
 | `ai/TailorJobModal.tsx` | 396 | 9 | 0 | 3 | 2 | 1 |
 | `cv-editor/Sidebar.tsx` | 181 | 8 | 0 | 0 | 0 | 0 |
-| outros (header, backup, modal, notice...) | | 15 | 3 | 2 | 0 | 0 |
+| others (header, backup, modal, notice...) | | 15 | 3 | 2 | 0 | 0 |
 
-Só no `CVForm`, a mesma classe de campo aparece 27 vezes, e há constantes repetidas em arquivos diferentes (`inputClass`, `fieldClass`, `primaryButton`, `secondaryButton`, `confirmClass`, `itemClass`).
+In `CVForm` alone, the same field class appears 27 times, and there are repeated constants in different files (`inputClass`, `fieldClass`, `primaryButton`, `secondaryButton`, `confirmClass`, `itemClass`).
 
-Objetivo: usar o **Ant Design 6** (`antd@6.7.1`, compatível com React 19) para botões, campos, rótulos, modais e avisos, e manter o Tailwind só para layout (grades, espaçamentos, cabeçalho, prévia do PDF).
+Goal: use **Ant Design 6** (`antd@6.7.1`, compatible with React 19) for buttons, fields, labels, modals and notices, and keep Tailwind only for layout (grids, spacing, header, PDF preview).
 
-## Por que Ant Design (e o que custa)
+## Why Ant Design (and what it costs)
 
-Ganhos:
-- `Form.Item` liga rótulo, dica, erro e `aria-*` sozinho.
-- `Select` com busca e lista virtual: troca o `ModelPicker` feito à mão (478 modelos), com `optionRender` para mostrar nome, "Grátis" e contexto.
-- `Input.Password` traz o botão de mostrar/esconder a chave; `Modal` já tem foco preso, Escape e retorno de foco; `App.useApp().message` substitui o `Notice`; `Alert`, `Tag`, `Dropdown`, `Popconfirm` substituem avisos, selos, menu de backup e confirmações.
-- Locale pt-BR / en do próprio antd, trocado junto com o i18n.
+Gains:
+- `Form.Item` wires label, hint, error and `aria-*` by itself.
+- `Select` with search and a virtual list: replaces the hand-made `ModelPicker` (478 models), with `optionRender` to show name, "Free" and context.
+- `Input.Password` brings the show/hide button for the key; `Modal` already has focus trapping, Escape and focus return; `App.useApp().message` replaces `Notice`; `Alert`, `Tag`, `Dropdown`, `Popconfirm` replace notices, badges, the backup menu and confirmations.
+- antd's own pt-BR / en locale, switched together with i18n.
 
-Custos (medidos na tarefa A1 antes de seguir):
-- **Tamanho do app:** antd acrescenta peso ao bundle principal (estimativa: algumas centenas de KB antes do gzip, só com os componentes usados). Hoje o bundle principal é pequeno e o PDF fica num chunk separado de 1,2 MB.
-- **Visual muda:** o app passa a ter a cara do antd. O tema (`ConfigProvider`) usa o índigo atual (`#4f46e5`) como cor primária e o mesmo raio de borda, para ficar próximo.
-- **Convivência com o Tailwind 4:** o Tailwind usa `@layer`; os estilos do antd, sem camada, venceriam as classes utilitárias. Solução: `StyleProvider layer` do antd e a ordem `@layer theme, base, antd, components, utilities;` no `index.css`.
-- **react-hook-form:** os campos do antd não expõem o `<input>` nativo pelo `ref` como o `register()` espera. O `CVForm` passa a usar `Controller` por meio de um componente auxiliar, sem trocar de biblioteca de formulário (o autosave depende do RHF).
+Costs (measured in task A1 before going on):
+- **App size:** antd adds weight to the main bundle (estimate: a few hundred KB before gzip, only with the components used). Today the main bundle is small and the PDF sits in a separate 1.2 MB chunk.
+- **The look changes:** the app takes on antd's look. The theme (`ConfigProvider`) uses the current indigo (`#4f46e5`) as the primary color and the same border radius, to stay close.
+- **Living with Tailwind 4:** Tailwind uses `@layer`; antd's styles, outside any layer, would win over the utility classes. Solution: antd's `StyleProvider layer` and the order `@layer theme, base, antd, components, utilities;` in `index.css`.
+- **react-hook-form:** antd fields do not expose the native `<input>` through `ref` the way `register()` expects. `CVForm` switches to `Controller` through a helper component, without changing the form library (autosave depends on RHF).
 
-## Decisões de arquitetura
+## Architecture decisions
 
-- **Dependências:** `antd` e `@ant-design/cssinjs` (para o `StyleProvider`). Remover o `daisyui`: está instalado, mas nenhum componente usa as classes dele.
-- **Provedor único** em `src/app/AntdProvider.tsx`: `StyleProvider layer`, `ConfigProvider` (tema + locale pelo idioma do i18n) e `<App>` do antd (para `message` e `modal`).
-- **Componentes do projeto sobre o antd**, em `src/shared/components/`, só onde há repetição real:
-  - `FormField` (`Form.Item` + `Controller` do RHF): `<FormField name="email" label={t('form.email')} control={control} />`, com `as="textarea"` quando precisar. Chama o autosave no `onBlur`, como hoje.
-  - `RepeatableItem` + `AddItemButton` (cv-editor): cartão (`Card`) com botão remover, para formação, experiência, projetos e referências.
-- **Modal:** o `Modal` próprio é substituído pelo do antd. As confirmações (`confirmVariant="danger"`) viram `modal.confirm` ou `Popconfirm`.
-- **Regra de lint:** `no-restricted-syntax` (nativa do ESLint) proíbe `<button>`, `<input>`, `<select>`, `<textarea>` e `<label>` crus em `src/app/` e `src/features/` (exceto `features/pdf/`), apontando para o antd.
-- **Testes:** os testes atuais de lógica continuam. Fluxos de tela conferidos no navegador com Playwright, como nas tarefas anteriores.
+- **Dependencies:** `antd` and `@ant-design/cssinjs` (for `StyleProvider`). Remove `daisyui`: it is installed, but no component uses its classes.
+- **One provider** in `src/app/AntdProvider.tsx`: `StyleProvider layer`, `ConfigProvider` (theme and locale from the i18n language) and antd's `<App>` (for `message` and `modal`).
+- **Project components on top of antd**, in `src/shared/components/`, only where there is real repetition:
+  - `FormField` (`Form.Item` + RHF `Controller`): `<FormField name="email" label={t('form.email')} control={control} />`, with `as="textarea"` when needed. Calls the autosave on `onBlur`, as today.
+  - `RepeatableItem` + `AddItemButton` (cv-editor): a card (`Card`) with a remove button, for education, experience, projects and references.
+- **Modal:** the project's own `Modal` is replaced by antd's. Confirmations (`confirmVariant="danger"`) become `modal.confirm` or `Popconfirm`.
+- **Lint rule:** `no-restricted-syntax` (built into ESLint) forbids raw `<button>`, `<input>`, `<select>`, `<textarea>` and `<label>` in `src/app/` and `src/features/` (except `features/pdf/`), pointing to antd.
+- **Tests:** the current logic tests stay. Screen flows are checked in the browser with Playwright, as in the previous tasks.
 
-## Tarefas
+## Tasks
 
-### Fase 1: base (alto risco primeiro)
-- **A1 (M) — Instalar e configurar o antd.** `antd`, `@ant-design/cssinjs`, `AntdProvider`, camadas CSS, tema índigo, locale pt-BR/en, remover `daisyui`. Prova de conceito: trocar os 3 botões do `AppHeader`. Aceite: classes do Tailwind continuam valendo em cima do antd; troca de idioma muda o locale do antd; tamanho do bundle medido e relatado. Verif.: build, captura de tela.
-- **A2 (S) — `FormField` com react-hook-form.** Aceite: digitar, trocar de currículo (`reset`) e o autosave no `onBlur` funcionam igual hoje. Verif.: Playwright: editar campo → trocar de currículo → voltar → valor salvo.
+### Phase 1: base (high risk first)
+- **A1 (M) Install and configure antd.** `antd`, `@ant-design/cssinjs`, `AntdProvider`, CSS layers, indigo theme, pt-BR/en locale, remove `daisyui`. Proof of concept: replace the 3 buttons in `AppHeader`. Acceptance: Tailwind classes still apply on top of antd; switching the language changes antd's locale; bundle size measured and reported. Verif.: build, screenshot.
+- **A2 (S) `FormField` with react-hook-form.** Acceptance: typing, switching resumes (`reset`) and the autosave on `onBlur` work as today. Verif.: Playwright: edit a field → switch resume → go back → value saved.
 
-**Checkpoint 1:** você vê o visual e o tamanho do bundle e decide se segue com o antd. Se não gostar, o plano B são componentes próprios com Tailwind (plano anterior).
+**Checkpoint 1:** you see the look and the bundle size and decide whether to keep antd. If you do not like it, plan B is the project's own components with Tailwind (previous plan).
 
-### Fase 2: migrar telas (uma por tarefa, sem mudar comportamento)
-- **A3 (M) — Configurar IA:** `Form`, `Select` de provedor, `Input.Password`, `Select` de modelos com busca e `optionRender` (substitui o `ModelPicker`), `Checkbox` "só gratuitos", `Alert` para privacidade e aviso da chave, botões.
-- **A4 (M) — Adaptar para vaga:** `Steps` para as etapas, `Select`, `Input.TextArea` com contador, `Tag` de prioridade, `Alert`, `Table` de cobertura, `Collapse` para o antes/depois.
-- **A5 (M) — `CVForm`, dados pessoais, objetivo e habilidades** com `FormField`.
-- **A6 (M) — `CVForm`, listas** com `RepeatableItem` e `AddItemButton`. Meta: `CVForm` com menos da metade das 570 linhas.
-- **A7 (M) — Restante:** `Sidebar` com `Menu` ou `List` (corrige o botão dentro de botão), `BackupMenu` com `Dropdown`, `RestoreBackupModal` e confirmações com o `Modal` do antd, `Notice` → `message`, `LanguageSelector` com `Segmented`, título do documento. Remover `Modal.tsx` e `Notice.tsx` próprios.
+### Phase 2: migrate screens (one per task, no behavior change)
+- **A3 (M) AI settings:** `Form`, provider `Select`, `Input.Password`, model `Select` with search and `optionRender` (replaces `ModelPicker`), "free only" `Checkbox`, `Alert` for privacy and the key notice, buttons.
+- **A4 (M) Tailor to a job:** `Steps` for the steps, `Select`, `Input.TextArea` with a counter, priority `Tag`, `Alert`, coverage `Table`, `Collapse` for the before/after.
+- **A5 (M) `CVForm`, personal data, objective and skills** with `FormField`.
+- **A6 (M) `CVForm`, lists** with `RepeatableItem` and `AddItemButton`. Target: `CVForm` with less than half of the 570 lines.
+- **A7 (M) The rest:** `Sidebar` with `Menu` or `List` (fixes the button inside a button), `BackupMenu` with `Dropdown`, `RestoreBackupModal` and confirmations with antd's `Modal`, `Notice` → `message`, `LanguageSelector` with `Segmented`, document title. Remove the project's own `Modal.tsx` and `Notice.tsx`.
 
-**Checkpoint 2:** fluxo completo no navegador (editar, trocar de currículo, PDF, backup, configurar IA, adaptar para vaga), incluindo só teclado; capturas antes/depois.
+**Checkpoint 2:** full flow in the browser (edit, switch resumes, PDF, backup, AI settings, tailor to a job), including keyboard only; before and after screenshots.
 
-### Fase 3: manter
-- **A8 (XS) — Lint e documentação.** Regra `no-restricted-syntax`; `docs/components.md` e `docs/dependencies.md` atualizados.
+### Phase 3: maintain
+- **A8 (XS) Lint and documentation.** `no-restricted-syntax` rule; `docs/components.md` and `docs/dependencies.md` updated.
 
-**Checkpoint final:** testes, lint, build, Definition of Done; você revisa e decide o commit (`/commit`).
+**Final checkpoint:** tests, lint, build, Definition of Done; you review and decide on the commit (`/commit`).
 
 ## Git
 
-- Mudança separada da IA. Depois que você fizer `/commit` das mudanças atuais (proxy local, lista de modelos, avisos da chave), criar `refactor/antd-components` a partir de `feature/ai-job-tailoring` e abrir uma PR própria, empilhada como a #7.
-- Nada de commit sem `/commit`.
+- A change separate from the AI one. After you run `/commit` on the current changes (local proxy, model list, key notices), create `refactor/antd-components` from `feature/ai-job-tailoring` and open its own PR, stacked like #7.
+- No commit without `/commit`.
 
-## Riscos e mitigações
+## Risks and mitigations
 
-| Risco | Impacto | Mitigação |
+| Risk | Impact | Mitigation |
 |---|---|---|
-| Tailwind e antd brigando por estilo | Alto | Camadas CSS na A1, testadas antes de migrar qualquer tela. |
-| RHF perder valores ou o autosave | Alto | `FormField` com `Controller` testado na A2 antes do `CVForm`. |
-| Bundle bem maior | Médio | Medido na A1; você decide no checkpoint 1. |
-| Visual muito diferente do atual | Médio | Tema com as cores atuais; capturas no checkpoint 1. |
-| Perder acessibilidade que já foi feita (foco do modal, regiões `role=status`) | Médio | Conferir com teclado e leitor de tela no checkpoint 2; o antd cobre foco e Escape no `Modal`, e o `message` usa região viva. |
+| Tailwind and antd fighting over styles | High | CSS layers in A1, tested before migrating any screen. |
+| RHF losing values or the autosave | High | `FormField` with `Controller` tested in A2 before `CVForm`. |
+| Much bigger bundle | Medium | Measured in A1; you decide at checkpoint 1. |
+| Look very different from today's | Medium | Theme with the current colors; screenshots at checkpoint 1. |
+| Losing accessibility work already done (modal focus, `role=status` regions) | Medium | Check with keyboard and screen reader at checkpoint 2; antd covers focus and Escape in `Modal`, and `message` uses a live region. |
 
-## Perguntas em aberto
+## Open questions
 
-- Ok trocar o visual atual pelo do antd (com as cores do app), ou quer o antd o mais "escondido" possível?
+- Is it ok to replace the current look with antd's (with the app's colors), or do you want antd as "hidden" as possible?

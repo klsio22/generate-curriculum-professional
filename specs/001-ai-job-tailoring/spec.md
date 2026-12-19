@@ -1,69 +1,69 @@
-# Plano: Adaptar currículo para uma vaga com IA (via API, sem back-end)
+# Plan: Tailor a resume to a job with AI (through an API, no back-end)
 
-Status: OK, concluída no [#7](https://github.com/klsio22/generate-curriculum-professional/pull/7). Tarefas em [todo.md](todo.md).
+Status: OK, done in [#7](https://github.com/klsio22/generate-curriculum-professional/pull/7). Tasks in [todo.md](todo.md).
 
-## Contexto
+## Context
 
-O app hoje é 100% local (React + Vite, dados no `localStorage`) e só edita/exporta currículos manualmente. O objetivo é: o usuário cola a **descrição completa de uma vaga**, e uma IA externa (via API, chamada direto do navegador com a chave do próprio usuário — BYOK) lê a vaga + o **currículo base** e gera um **novo currículo adaptado**, com as palavras-chave da vaga distribuídas de forma natural, sem inventar experiências. Também preenche metadados do PDF e nome do arquivo.
+Today the app is 100% local (React + Vite, data in `localStorage`) and only edits and exports resumes by hand. The goal: the user pastes the **full description of a job posting**, and an external AI (through an API, called straight from the browser with the user's own key, BYOK) reads the posting and the **base resume** and generates a **new tailored resume**, with the posting's keywords spread naturally, without inventing experience. It also fills in the PDF metadata and the file name.
 
-Decisões já tomadas com o usuário:
-- Sem back-end: BYOK, chave salva localmente.
-- Provedor para validar primeiro: **OpenRouter** (código genérico, compatível com qualquer API no formato OpenAI; Gemini como preset).
-- Adicionar **Vitest** (só devDependency) para a lógica pura.
-- Pasta `specs/` ignorada no git (igual `.claude/`).
-- Atualização de pacotes já feita fica como está (sem majors).
+Decisions already made with the user:
+- No back-end: BYOK, key stored locally.
+- Provider to validate first: **OpenRouter** (generic code, compatible with any API in the OpenAI format; Gemini as a preset).
+- Add **Vitest** (devDependency only) for the pure logic.
+- `specs/` folder ignored by git (like `.claude/`).
+- The package update already done stays as it is (no majors).
 
-## Passo 0: Git / PRs (antes de implementar)
+## Step 0: Git / PRs (before implementing)
 
-1. Na branch atual `chore/update-dependencies`:
-   - Adicionar `specs/` ao `.gitignore` (junto do `.claude/` já adicionado).
+1. On the current branch `chore/update-dependencies`:
+   - Add `specs/` to `.gitignore` (next to the `.claude/` already added).
    - Commit 1: `chore: update dependencies within semver ranges and fix audit vulnerabilities` (`package-lock.json`).
    - Commit 2: `chore: ignore local Claude Code and planning folders` (`.gitignore`).
-   - `git push -u origin chore/update-dependencies` e `gh pr create --base main` (título/descrição em PT: o que mudou, 16 → 0 vulnerabilidades, build/lint ok, majors pendentes listados).
-2. Criar a branch `feature/ai-job-tailoring` **a partir de `chore/update-dependencies`**. Ao final, abrir PR **empilhado** com `--base chore/update-dependencies`; quando o usuário fizer merge da PR de dependências na `main`, o GitHub redireciona a base para `main` automaticamente (se a branch de base for apagada no merge) — ou eu redireciono com `gh pr edit --base main`.
-3. Gerar `specs/plan.md` e `specs/todo.md` (saída da skill planning-and-task-breakdown) com o conteúdo deste plano.
+   - `git push -u origin chore/update-dependencies` and `gh pr create --base main` (title and description in Portuguese: what changed, 16 → 0 vulnerabilities, build and lint ok, pending majors listed).
+2. Create the branch `feature/ai-job-tailoring` **from `chore/update-dependencies`**. At the end, open a **stacked** PR with `--base chore/update-dependencies`; when the user merges the dependencies PR into `main`, GitHub retargets the base to `main` automatically (if the base branch is deleted on merge), or I retarget it with `gh pr edit --base main`.
+3. Generate `specs/plan.md` and `specs/todo.md` (output of the planning-and-task-breakdown skill) with the content of this plan.
 
-## Decisões de arquitetura
+## Architecture decisions
 
-- **Cliente único no formato OpenAI** (`POST {baseUrl}/chat/completions`, `Authorization: Bearer`): presets
-  - OpenRouter: `https://openrouter.ai/api/v1` (+ headers `HTTP-Referer` e `X-Title`)
+- **One client in the OpenAI format** (`POST {baseUrl}/chat/completions`, `Authorization: Bearer`), with presets:
+  - OpenRouter: `https://openrouter.ai/api/v1` (plus the `HTTP-Referer` and `X-Title` headers)
   - Gemini: `https://generativelanguage.googleapis.com/v1beta/openai`
-  - Personalizado: baseUrl livre (ex.: Ollama local).
-  Modelo é campo livre, com botão para listar modelos via `GET {baseUrl}/models`.
-- **Duas chamadas**: (1) análise da vaga → JSON `JobAnalysis`; (2) adaptação → JSON no formato `CVData`. Usa `response_format: { type: 'json_object' }` + extração tolerante a ```json fences + 1 nova tentativa se o JSON vier inválido.
-- **Trava contra invenção em código, não só no prompt** (`mergeTailoredCV`): dados de contato, nomes de empresas, cargos, instituições, datas e `id`s vêm sempre do currículo base. A IA só pode reescrever textos (objetivo, `jobTitle`, descrições, achievements, skills, soft skills) e reordenar/omitir itens existentes — itens com `id` desconhecido são descartados.
-- **Nunca altera o original**: resultado salvo como novo `SavedCV` ("<título base> — <vaga>"), com `meta` opcional.
-- **Novo campo opcional** em `SavedCV` (`src/types/cv.ts`): `meta?: { targetJob?: string; company?: string; keywords?: string[]; sourceCvId?: string; createdByAI?: boolean }`. Compatível com import/export atual (`sanitizeImportedCV` já faz spread de `...candidate`).
-- **Contagem de palavras-chave é feita em código** (sem IA), case/acento-insensível, com suporte a termos como `C#`, `Node.js`, `CI/CD`.
-- **Chave de API**: `localStorage` (`ai-settings`), campo `type="password"`, aviso de privacidade, botão "Esquecer chave", nunca logada no console.
+  - Custom: any baseUrl (e.g. local Ollama).
+  The model is a free field, with a button that lists models through `GET {baseUrl}/models`.
+- **Two calls**: (1) job analysis → `JobAnalysis` JSON; (2) tailoring → JSON in the `CVData` format. Uses `response_format: { type: 'json_object' }`, tolerant extraction of ```json fences, and 1 retry if the JSON is invalid.
+- **Guard against invention in code, not only in the prompt** (`mergeTailoredCV`): contact data, company names, job titles, institutions, dates and `id`s always come from the base resume. The AI may only rewrite texts (objective, `jobTitle`, descriptions, achievements, skills, soft skills) and reorder or omit existing items; items with an unknown `id` are dropped.
+- **Never changes the original**: the result is saved as a new `SavedCV` ("<base title>: <job>"), with an optional `meta`.
+- **New optional field** in `SavedCV` (`src/types/cv.ts`): `meta?: { targetJob?: string; company?: string; keywords?: string[]; sourceCvId?: string; createdByAI?: boolean }`. Compatible with the current import and export (`sanitizeImportedCV` already spreads `...candidate`).
+- **Keyword counting is done in code** (no AI), case and accent insensitive, with support for terms such as `C#`, `Node.js`, `CI/CD`.
+- **API key**: `localStorage` (`ai-settings`), `type="password"` field, privacy notice, "Forget key" button, never logged to the console.
 
-## Estrutura de pastas (T0)
+## Folder structure (T0)
 
-Problema: a raiz de `src/` mistura o ponto de entrada (`main.tsx`) com o componente principal (`App.tsx`), o CSS global (`index.css`) e os tipos (`types.ts`); os componentes ficam todos numa pasta só, sem separar o que é de cada funcionalidade. Com IA e backup chegando, isso só piora.
+Problem: the root of `src/` mixes the entry point (`main.tsx`) with the main component (`App.tsx`), the global CSS (`index.css`) and the types (`types.ts`); the components all sit in one folder, without separating what belongs to each feature. With AI and backup coming, this only gets worse.
 
-Proposta: **só o `main.tsx` na raiz de `src/`**, e o resto organizado **por funcionalidade** (`features/`), com o que é compartilhado em `shared/`. Dentro de cada feature os arquivos ficam planos (sem subpastas de 1 arquivo só). Imports com alias `@/` (ex.: `@/features/pdf/CVDocument`) em vez de `../../`.
+Proposal: **only `main.tsx` at the root of `src/`**, and the rest organized **by feature** (`features/`), with shared code in `shared/`. Inside each feature the files stay flat (no subfolders with a single file). Imports use the `@/` alias (e.g. `@/features/pdf/CVDocument`) instead of `../../`.
 
 ```
 src/
-├── main.tsx                     ← único arquivo na raiz (monta o app)
-├── app/                         ← "cola" das features: layout e modais
+├── main.tsx                     ← only file at the root (mounts the app)
+├── app/                         ← glue between features: layout and modals
 │   ├── App.tsx
 │   └── AppHeader.tsx
 ├── features/
-│   ├── cv-editor/               ← editar e gerenciar currículos
+│   ├── cv-editor/               ← edit and manage resumes
 │   │   ├── CVForm.tsx
 │   │   ├── Sidebar.tsx
 │   │   ├── useCVStorage.ts
 │   │   └── defaultCV.ts
-│   ├── pdf/                     ← gerar e visualizar o PDF
+│   ├── pdf/                     ← generate and preview the PDF
 │   │   ├── CVDocument.tsx
 │   │   ├── PDFPreview.tsx
 │   │   ├── pdfStyles.ts
 │   │   └── textUtils.ts
-│   ├── backup/                  ← (T9) salvar/restaurar backup
+│   ├── backup/                  ← (T9) save and restore a backup
 │   │   ├── backup.ts (+ .test.ts)
 │   │   └── RestoreBackupModal.tsx
-│   └── ai/                      ← (T2–T7) adaptar para vaga
+│   └── ai/                      ← (T2 to T7) tailor to a job
 │       ├── AISettingsModal.tsx
 │       ├── TailorJobModal.tsx
 │       ├── useAISettings.ts
@@ -73,19 +73,19 @@ src/
 │       ├── keywords.ts (+ .test.ts)
 │       └── types.ts
 ├── shared/
-│   └── components/              ← UI genérica, sem regra de negócio
+│   └── components/              ← generic UI, no business rules
 │       ├── Modal.tsx
 │       └── LanguageSelector.tsx
-├── i18n/                        ← sem mudança
+├── i18n/                        ← unchanged
 │   ├── config.ts
 │   └── locales/ (pt-BR.ts, en.ts)
 ├── styles/
-│   └── index.css                ← CSS global (antes na raiz)
+│   └── index.css                ← global CSS (was at the root)
 └── types/
-    └── cv.ts                    ← tipos do currículo (antes src/types.ts)
+    └── cv.ts                    ← resume types (was src/types.ts)
 ```
 
-Quem depende de quem (as setas apontam para o que é importado; feature não importa outra feature, só `shared/` e `types/`; quem junta tudo é o `app/`):
+Who depends on whom (arrows point to what is imported; a feature does not import another feature, only `shared/` and `types/`; `app/` puts everything together):
 
 ```mermaid
 flowchart TD
@@ -96,7 +96,7 @@ flowchart TD
     app --> editor["features/cv-editor"]
     app --> pdf["features/pdf"]
     app --> backup["features/backup (T9)"]
-    app --> ai["features/ai (T2–T7)"]
+    app --> ai["features/ai (T2 to T7)"]
 
     editor --> shared["shared/components<br/>Modal · LanguageSelector"]
     backup --> shared
@@ -109,98 +109,98 @@ flowchart TD
     ai --> types
 ```
 
-Mudanças da T0:
-- `git mv` de cada arquivo para o novo lugar (preserva o histórico) e ajuste dos imports.
-- Alias `@/` → `src/` em `vite.config.ts` (`resolve.alias`) e `tsconfig.app.json` (`paths`); o Vitest herda do Vite.
-- `main.tsx` passa a importar `@/styles/index.css` e `@/app/App`.
-- Remover `src/assets/react.svg` (resto do template do Vite, não é usado).
-- Atualizar a árvore de pastas no `README.md`, `docs/architecture.md` e `docs/components.md`.
-- Sem mudança de comportamento: é só mover arquivos.
+T0 changes:
+- `git mv` of each file to its new place (keeps the history) and import fixes.
+- `@/` → `src/` alias in `vite.config.ts` (`resolve.alias`) and `tsconfig.app.json` (`paths`); Vitest inherits it from Vite.
+- `main.tsx` imports `@/styles/index.css` and `@/app/App`.
+- Remove `src/assets/react.svg` (leftover from the Vite template, unused).
+- Update the folder tree in `README.md`, `docs/architecture.md` and `docs/components.md`.
+- No behavior change: it only moves files.
 
-## Arquivos (novos e alterados)
+## Files (new and changed)
 
-Caminhos já na estrutura nova da T0.
+Paths already in the new T0 structure.
 
-Novos:
-- `src/features/ai/types.ts` — `AISettings`, `AIProviderPreset`, `JobAnalysis`, `KeywordItem { term, category, priority }`.
-- `src/features/ai/client.ts` — `chatJSON(settings, messages, { signal })`, `listModels`, `testConnection`; mapeia erros (401 chave inválida, 402/429 cota, falha de rede/CORS, timeout) para mensagens i18n.
-- `src/features/ai/prompts.ts` — `buildAnalysisMessages(jobDescription)`, `buildTailorMessages(baseCV, analysis, language)`.
-- `src/features/ai/parse.ts` — `extractJSON`, `parseJobAnalysis`, `mergeTailoredCV(base, aiOutput)`.
-- `src/features/ai/keywords.ts` — `computeKeywordCoverage(cv, keywords)` → contagem por termo e seções onde aparece.
-- `src/features/ai/useAISettings.ts` — ler/salvar/limpar configurações.
-- `src/features/ai/AISettingsModal.tsx` — provedor, baseUrl, chave, modelo, "Testar conexão".
-- `src/features/ai/TailorJobModal.tsx` — textarea da vaga (limite ~15k caracteres), seleção do currículo base (padrão: ativo), idioma de saída (padrão: idioma da vaga), progresso por etapa, resultado (análise, cobertura, antes/depois), "Salvar como novo currículo".
-- Testes `*.test.ts` ao lado de `parse.ts`, `keywords.ts`, `client.ts` (fetch mockado).
+New:
+- `src/features/ai/types.ts`: `AISettings`, `AIProviderPreset`, `JobAnalysis`, `KeywordItem { term, category, priority }`.
+- `src/features/ai/client.ts`: `chatJSON(settings, messages, { signal })`, `listModels`, `testConnection`; maps errors (401 invalid key, 402/429 quota, network or CORS failure, timeout) to i18n messages.
+- `src/features/ai/prompts.ts`: `buildAnalysisMessages(jobDescription)`, `buildTailorMessages(baseCV, analysis, language)`.
+- `src/features/ai/parse.ts`: `extractJSON`, `parseJobAnalysis`, `mergeTailoredCV(base, aiOutput)`.
+- `src/features/ai/keywords.ts`: `computeKeywordCoverage(cv, keywords)` → count per term and the sections where it appears.
+- `src/features/ai/useAISettings.ts`: read, save and clear the settings.
+- `src/features/ai/AISettingsModal.tsx`: provider, baseUrl, key, model, "Test connection".
+- `src/features/ai/TailorJobModal.tsx`: job textarea (limit about 15k characters), base resume selection (default: the active one), output language (default: the job's language), progress per step, result (analysis, coverage, before/after), "Save as a new resume".
+- `*.test.ts` tests next to `parse.ts`, `keywords.ts`, `client.ts` (mocked fetch).
 
-Alterados:
-- `src/shared/components/Modal.tsx` — props opcionais `footer`, `size` e `aria-labelledby`/foco inicial, mantendo o uso atual de confirmação intacto.
-- `src/features/cv-editor/useCVStorage.ts` — `addCV(cv: SavedCV)` reutilizando a action `CREATE` existente (já seleciona o novo CV; o `useEffect` de `reset` em `App.tsx` carrega o formulário).
-- `src/app/AppHeader.tsx` — botões "Adaptar para vaga" (ícone `Sparkles`) e "Configurar IA" (`Settings`), nas versões desktop e mobile; `fileName` usa `meta` quando existir.
-- `src/features/pdf/CVDocument.tsx` — `<Document title author subject keywords language>` a partir de `data` e `data.meta`.
-- `src/app/App.tsx` — estado dos dois modais novos.
-- `src/types/cv.ts`, `src/i18n/locales/pt-BR.ts`, `src/i18n/locales/en.ts` — campo `meta` e chaves `ai.*`.
-- `package.json` — `vitest` em devDependencies e script `"test": "vitest run"`.
-- `docs/ai-job-tailoring.md` (novo) + `README.md` (linha na tabela de features).
+Changed:
+- `src/shared/components/Modal.tsx`: optional `footer`, `size` and `aria-labelledby`/initial focus props, keeping the current confirmation use intact.
+- `src/features/cv-editor/useCVStorage.ts`: `addCV(cv: SavedCV)` reusing the existing `CREATE` action (it already selects the new CV; the `reset` `useEffect` in `App.tsx` loads the form).
+- `src/app/AppHeader.tsx`: "Tailor to a job" (`Sparkles` icon) and "AI settings" (`Settings`) buttons, in the desktop and mobile versions; `fileName` uses `meta` when present.
+- `src/features/pdf/CVDocument.tsx`: `<Document title author subject keywords language>` from `data` and `data.meta`.
+- `src/app/App.tsx`: state of the two new modals.
+- `src/types/cv.ts`, `src/i18n/locales/pt-BR.ts`, `src/i18n/locales/en.ts`: the `meta` field and the `ai.*` keys.
+- `package.json`: `vitest` in devDependencies and the `"test": "vitest run"` script.
+- `docs/ai-job-tailoring.md` (new) and `README.md` (row in the features table).
 
-## Tarefas
+## Tasks
 
-### Fase 1 — Fundação
-- [ ] **T0 (M) — Reorganizar a estrutura de pastas.** Ver seção "Estrutura de pastas (T0)". Commit próprio (`refactor: reorganize src by feature`), sem mudar comportamento. Aceite: só `main.tsx` na raiz de `src/`; imports com `@/`; app funciona igual. Verif.: `npm run build`, `npm run lint`; manual: editar, trocar de currículo, gerar PDF, importar/exportar. *Primeiro de propósito: as tarefas seguintes já criam arquivos no lugar certo.*
-- [ ] **T1 (XS) — Vitest.** Instalar `vitest`, script `test`, um teste trivial. Aceite: `npm test` roda e passa. Verif.: `npm test`, `npm run build`.
-- [ ] **T2 (M) — Cliente de IA + configurações (fatia ponta a ponta).** `types.ts`, `client.ts`, `useAISettings.ts`, `AISettingsModal.tsx`, ajuste do `Modal`, botão no header, i18n. Aceite: salvar provedor/chave/modelo; "Testar conexão" com OpenRouter mostra sucesso ou erro legível (chave inválida, sem rede); "Esquecer chave" limpa. Verif.: testes do client com fetch mockado; teste manual com chave real do OpenRouter. *Alto risco (CORS/formatos) → primeiro de propósito.*
+### Phase 1: Foundation
+- [x] **T0 (M) Reorganize the folder structure.** See the "Folder structure (T0)" section. Its own commit (`refactor: reorganize src by feature`), with no behavior change. Acceptance: only `main.tsx` at the root of `src/`; imports with `@/`; the app works the same. Verif.: `npm run build`, `npm run lint`; manual: edit, switch resumes, generate the PDF, import and export. *First on purpose: the next tasks already create files in the right place.*
+- [x] **T1 (XS) Vitest.** Install `vitest`, `test` script, one trivial test. Acceptance: `npm test` runs and passes. Verif.: `npm test`, `npm run build`.
+- [x] **T2 (M) AI client and settings (end to end slice).** `types.ts`, `client.ts`, `useAISettings.ts`, `AISettingsModal.tsx`, `Modal` changes, header button, i18n. Acceptance: save provider, key and model; "Test connection" with OpenRouter shows success or a readable error (invalid key, no network); "Forget key" clears it. Verif.: client tests with mocked fetch; manual test with a real OpenRouter key. *High risk (CORS, formats), so first on purpose.*
 
-**Checkpoint 1:** build + lint + testes ok; conexão real com OpenRouter funcionando; revisão com o usuário.
+**Checkpoint 1:** build, lint and tests ok; real connection with OpenRouter working; review with the user.
 
-### Fase 2 — Fluxo principal
-- [ ] **T3 (M) — Análise da vaga.** `prompts.ts` (análise), `parseJobAnalysis`, `TailorJobModal` etapa 1. Aceite: colar vaga → lista de palavras-chave por categoria/prioridade, cargo, empresa e senioridade; JSON inválido gera nova tentativa e depois erro claro. Verif.: testes de `extractJSON`/`parseJobAnalysis`; manual com 2 vagas reais.
-- [ ] **T4 (M) — Gerar e salvar currículo adaptado.** Prompt de adaptação, `mergeTailoredCV`, `addCV`, campo `meta`, etapa 2 do modal. Aceite: gera um novo currículo selecionado automaticamente, base intacto; contato/empresas/datas/ids idênticos ao base mesmo que a IA tente mudar; itens inventados descartados. Verif.: testes de `mergeTailoredCV` com saída "maliciosa" da IA; manual.
+### Phase 2: Main flow
+- [x] **T3 (M) Job analysis.** `prompts.ts` (analysis), `parseJobAnalysis`, `TailorJobModal` step 1. Acceptance: paste a job → list of keywords by category and priority, job title, company and seniority; invalid JSON triggers a retry and then a clear error. Verif.: tests of `extractJSON`/`parseJobAnalysis`; manual with 2 real job postings.
+- [x] **T4 (M) Generate and save the tailored resume.** Tailoring prompt, `mergeTailoredCV`, `addCV`, `meta` field, step 2 of the modal. Acceptance: generates a new resume that is selected automatically, base untouched; contact, companies, dates and ids identical to the base even if the AI tries to change them; invented items dropped. Verif.: `mergeTailoredCV` tests with "malicious" AI output; manual.
 
-**Checkpoint 2:** fluxo completo (vaga → currículo novo → PDF) funcionando com OpenRouter; revisão com o usuário.
+**Checkpoint 2:** full flow (job → new resume → PDF) working with OpenRouter; review with the user.
 
-### Fase 3 — Qualidade do resultado
-- [ ] **T5 (S) — Cobertura de palavras-chave.** `keywords.ts` + painel no modal (cobertas ✓ com contagem, ausentes ✗ com dica "adicione ao currículo base se você domina"). Verif.: testes com acentos, `C#`, `Node.js`, `CI/CD`.
-- [ ] **T6 (S) — Metadados do PDF + nome do arquivo.** `CVDocument` e `AppHeader`. Aceite: PDF exportado mostra título/autor/assunto/keywords nas propriedades; nome tipo `Nome_Cargo_Empresa.pdf`. Verif.: abrir propriedades do PDF.
-- [ ] **T7 (S) — Revisão antes/depois.** Comparação por seção (objetivo, skills, cada experiência) antes de salvar; botões "Salvar" e "Descartar".
-- [ ] **T8 (S) — Documentação.** `docs/ai-job-tailoring.md` (como obter chave, privacidade, limitações), README, conferir textos em `en`.
-- [ ] **T9 (M) — Backup claro (antigo "Importar/Exportar JSON").** Independente da IA; pode ser feita a qualquer momento depois da T2 (reutiliza o `Modal` com `footer`). Detalhes na seção "Backup dos currículos" abaixo. Aceite: (1) um usuário leigo entende para que servem os botões sem saber o que é JSON; (2) importar nunca apaga currículos sem confirmação explícita; (3) feedback sem `alert()`, anunciado por leitor de tela. Verif.: testes de `mergeImportedCVs` (ids repetidos, lista vazia); manual: backup → limpar dados → restaurar; navegação só por teclado; NVDA/Orca lê o resultado.
+### Phase 3: Quality of the result
+- [x] **T5 (S) Keyword coverage.** `keywords.ts` and a panel in the modal (covered ✓ with count, missing ✗ with the hint "add it to the base resume if you master it"). Verif.: tests with accents, `C#`, `Node.js`, `CI/CD`.
+- [x] **T6 (S) PDF metadata and file name.** `CVDocument` and `AppHeader`. Acceptance: the exported PDF shows title, author, subject and keywords in its properties; a name like `Name_JobTitle_Company.pdf`. Verif.: open the PDF properties.
+- [x] **T7 (S) Before/after review.** Comparison by section (objective, skills, each experience) before saving; "Save" and "Discard" buttons.
+- [x] **T8 (S) Documentation.** `docs/ai-job-tailoring.md` (how to get a key, privacy, limitations), README, check the `en` texts.
+- [x] **T9 (M) Clear backup (formerly "Import/Export JSON").** Independent of the AI; can be done any time after T2 (reuses the `Modal` with `footer`). Details in the "Resume backup" section below. Acceptance: (1) a lay user understands what the buttons are for without knowing what JSON is; (2) importing never deletes resumes without explicit confirmation; (3) feedback without `alert()`, announced by screen readers. Verif.: tests of `mergeImportedCVs` (repeated ids, empty list); manual: backup → clear data → restore; keyboard only navigation; NVDA/Orca reads the result.
 
-**Checkpoint final:** todos os critérios de aceite + Definition of Done; abrir PR empilhado de `feature/ai-job-tailoring`.
+**Final checkpoint:** all acceptance criteria and the Definition of Done; open the stacked PR of `feature/ai-job-tailoring`.
 
-## Backup dos currículos (T9)
+## Resume backup (T9)
 
-Problema: "Importar JSON" e "Exportar JSON" são termos técnicos; o usuário não sabe o que é o arquivo nem para que serve. Além disso, **importar hoje substitui todos os currículos atuais sem confirmação** (`importCVs` → action `RESET` em `src/hooks/useCVStorage.ts`) e o feedback usa `globalThis.alert` (`src/App.tsx`).
+Problem: "Import JSON" and "Export JSON" are technical terms; the user does not know what the file is or what it is for. Also, **importing today replaces all current resumes without confirmation** (`importCVs` → `RESET` action in `src/hooks/useCVStorage.ts`) and the feedback uses `globalThis.alert` (`src/App.tsx`).
 
-Mudanças:
-- **Nomes que dizem o que fazem:** "Exportar JSON" → **"Salvar backup"**; "Importar JSON" → **"Restaurar backup"** (en: "Save backup" / "Restore backup"). Agrupar os dois num menu **"Backup"** no header, liberando espaço para os botões de IA.
-- **Explicação curta no próprio menu/botão** (texto visível + `aria-describedby`, não só `title`): "Baixa um arquivo com todos os seus currículos. Use para guardar uma cópia ou levar para outro navegador/computador." e "Abre um arquivo de backup salvo antes."
-- **Aviso de por que importa:** os dados ficam só neste navegador; limpar os dados do navegador apaga os currículos. Mostrar isso no menu Backup (uma linha) e na documentação.
-- **Restaurar com confirmação:** modal mostrando o que tem no arquivo (quantos currículos, títulos, data do backup `exportedAt`) e duas opções:
-  - **"Adicionar aos meus currículos"** (padrão, seguro): junta com os atuais; currículos com `id` repetido recebem novo `id` e o título ganha "(restaurado)". Nova função `mergeImportedCVs` em `useCVStorage`.
-  - **"Substituir tudo"** (destrutivo, botão vermelho): comportamento atual, com o texto "Os N currículos atuais serão apagados".
-- **Feedback acessível:** trocar os `alert()` por um aviso na tela com `role="status"`/`aria-live="polite"` (sucesso) e `role="alert"` (erro), com mensagens claras ("Este arquivo não é um backup deste app").
-- **Nome do arquivo em português:** `resume-backup-AAAA-MM-DD.json` → `curriculos-backup-AAAA-MM-DD.json` (en mantém `resume-backup-…`). O import continua aceitando os dois.
-- Mover `sanitizeImportedCV` e o parsing de `src/app/App.tsx` para `src/features/backup/backup.ts` (com testes), deixando o `App` menor.
+Changes:
+- **Names that say what they do:** "Export JSON" → **"Save backup"**; "Import JSON" → **"Restore backup"** (pt-BR: "Salvar backup" / "Restaurar backup"). Group both in a **"Backup"** menu in the header, freeing space for the AI buttons.
+- **A short explanation in the menu or button itself** (visible text plus `aria-describedby`, not only `title`): "Downloads a file with all your resumes. Use it to keep a copy or to move them to another browser or computer." and "Opens a backup file saved before."
+- **Why it matters:** the data lives only in this browser; clearing the browser data deletes the resumes. Show this in the Backup menu (one line) and in the documentation.
+- **Restore with confirmation:** a modal showing what is in the file (how many resumes, titles, backup date `exportedAt`) and two options:
+  - **"Add to my resumes"** (default, safe): merges with the current ones; resumes with a repeated `id` get a new `id` and the title gets "(restored)". New function `mergeImportedCVs` in `useCVStorage`.
+  - **"Replace everything"** (destructive, red button): the current behavior, with the text "The N current resumes will be deleted".
+- **Accessible feedback:** replace the `alert()` calls with an on-screen notice with `role="status"`/`aria-live="polite"` (success) and `role="alert"` (error), with clear messages ("This file is not a backup from this app").
+- **File name in Portuguese:** `resume-backup-YYYY-MM-DD.json` → `curriculos-backup-YYYY-MM-DD.json` (en keeps `resume-backup-…`). The import keeps accepting both.
+- Move `sanitizeImportedCV` and the parsing from `src/app/App.tsx` to `src/features/backup/backup.ts` (with tests), making `App` smaller.
 
-Arquivos: `src/app/App.tsx`, `src/app/AppHeader.tsx`, `src/features/cv-editor/useCVStorage.ts`, `src/features/backup/backup.ts` (novo) + teste, `src/features/backup/RestoreBackupModal.tsx` (novo), locales `pt-BR`/`en`, `docs/import-export-json.md`.
+Files: `src/app/App.tsx`, `src/app/AppHeader.tsx`, `src/features/cv-editor/useCVStorage.ts`, `src/features/backup/backup.ts` (new) and its test, `src/features/backup/RestoreBackupModal.tsx` (new), `pt-BR`/`en` locales, `docs/import-export-json.md`.
 
-## Riscos e mitigações
+## Risks and mitigations
 
-| Risco | Impacto | Mitigação |
+| Risk | Impact | Mitigation |
 |---|---|---|
-| CORS/formato diferente em algum provedor (ex.: endpoint OpenAI do Gemini) | Médio | Validar com OpenRouter primeiro (T2); erro de rede mapeado para mensagem clara; preset "Personalizado". |
-| IA devolve JSON inválido ou fora do schema | Alto | `response_format`, extração tolerante, validação, 1 nova tentativa. |
-| IA inventa experiência/skill | Alto | `mergeTailoredCV` força campos factuais do base + prompt explícito + revisão antes de salvar. |
-| Chave exposta (XSS/extensões) | Médio | Aviso na tela, "Esquecer chave", nunca logar; documentado. |
-| Texto adaptado maior estoura o layout do PDF | Baixo | Limites de tamanho no prompt; revisão no preview existente. |
-| Corrida do `skipSaveRef`/`reset` ao trocar para o CV novo | Baixo | Reutilizar a action `CREATE` + efeito de `reset` já existentes; teste manual. |
-| Restaurar backup apaga currículos atuais sem aviso (comportamento atual) | Alto | T9: confirmação com prévia do arquivo e opção padrão "Adicionar" em vez de "Substituir". |
+| CORS or a different format in some provider (e.g. Gemini's OpenAI endpoint) | Medium | Validate with OpenRouter first (T2); network error mapped to a clear message; "Custom" preset. |
+| AI returns invalid JSON or JSON outside the schema | High | `response_format`, tolerant extraction, validation, 1 retry. |
+| AI invents experience or skills | High | `mergeTailoredCV` forces the factual fields from the base, an explicit prompt and a review before saving. |
+| Key exposed (XSS, extensions) | Medium | On-screen notice, "Forget key", never logged; documented. |
+| Longer tailored text breaks the PDF layout | Low | Length limits in the prompt; review in the existing preview. |
+| Race between `skipSaveRef` and `reset` when switching to the new CV | Low | Reuse the existing `CREATE` action and `reset` effect; manual test. |
+| Restoring a backup deletes the current resumes without warning (current behavior) | High | T9: confirmation with a preview of the file and "Add" as the default option instead of "Replace". |
 
-## Verificação geral
+## Overall verification
 
-- `npm test`, `npm run lint`, `npm run build` em cada tarefa.
-- `npm run dev`: configurar OpenRouter com chave real → colar uma vaga real → conferir análise, cobertura, antes/depois → salvar → currículo novo aparece na sidebar, base intacto → baixar PDF e conferir metadados e nome do arquivo.
-- Salvar backup / restaurar backup (nas opções "Adicionar" e "Substituir") com um currículo que tem `meta` para garantir compatibilidade; restaurar um backup antigo (`resume-backup-…json`) também.
+- `npm test`, `npm run lint`, `npm run build` on every task.
+- `npm run dev`: set up OpenRouter with a real key → paste a real job posting → check analysis, coverage, before/after → save → the new resume shows up in the sidebar, base untouched → download the PDF and check the metadata and the file name.
+- Save a backup and restore it (with both "Add" and "Replace") using a resume that has `meta`, to ensure compatibility; also restore an old backup (`resume-backup-…json`).
 
-## Fora do escopo (próximos planos)
+## Out of scope (next plans)
 
-Melhorias gerais de UI/acessibilidade (além do backup da T9), múltiplos templates de PDF, importação do GitHub/LinkedIn, atualizações major de pacotes.
+General UI and accessibility improvements (beyond the T9 backup), multiple PDF templates, import from GitHub or LinkedIn, major package updates.

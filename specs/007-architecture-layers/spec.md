@@ -1,37 +1,37 @@
-# Plano: organização por camadas (versão leve)
+# Plan: organization by layers (light version)
 
 Status: not done, by the author's decision on 2026-12-19: it does not make sense at this point of the project. See "Why it was not done".
 
-Anotado em 2026-11-18, a partir do modelo de arquitetura que o usuário colou (domain / application / infrastructure / presentation, `index.ts` como API pública do módulo). Nada foi mudado ainda.
+Noted on 2026-11-18, from the architecture model the user pasted (domain / application / infrastructure / presentation, `index.ts` as the module's public API). Nothing was changed.
 
-## O que já existe
+## What already exists
 
-- Pastas por funcionalidade (`src/features/<nome>/`), shell em `src/app/`, UI genérica em `src/shared/components/`.
-- Regras em funções puras com testes (`refine.ts`, `keywords.ts`, `history.ts`, `parseResume.ts`, `parseDescription`).
-- Acesso à IA isolado (`ai/client.ts`, `ai/providers.ts`).
+- Folders by feature (`src/features/<name>/`), shell in `src/app/`, generic UI in `src/shared/components/`.
+- Rules in pure functions with tests (`refine.ts`, `keywords.ts`, `history.ts`, `parseResume.ts`, `parseDescription`).
+- AI access isolated (`ai/client.ts`, `ai/providers.ts`).
 
-## O que não se aplica (sem back-end)
+## What does not apply (no back-end)
 
-React Query, DTOs e mappers de API, `use-cases` e `composition.ts` completos, URL como estado.
+React Query, API DTOs and mappers, full `use-cases` and `composition.ts`, URL as state.
 
-## Problemas encontrados
+## Problems found
 
-- `docs/architecture.md` diz que uma feature não importa de outra, mas há 12 importações cruzadas e um ciclo `ai` ↔ `history`:
-  - `ai` → `history/history` (`ResumeContent`, `contentOf`) em `chatHistory`, `RefineChatDrawer`, `TailorJobModal`, `TranslateModal`;
+- `docs/architecture.md` says a feature does not import from another one, but there are 12 cross imports and an `ai` ↔ `history` cycle:
+  - `ai` → `history/history` (`ResumeContent`, `contentOf`) in `chatHistory`, `RefineChatDrawer`, `TailorJobModal`, `TranslateModal`;
   - `history` → `ai` (`compareResumes`, `ResumeComparison`, `types`);
-  - `backup` → `history/history`; `pdf-import` (testes) → `pdf`, `cv-editor`.
-- Acesso ao `localStorage` espalhado: `useCVStorage`, `useCVHistory`, `chatHistory`, `useAISettings`, `i18n/config`, `LanguageSelector`.
+  - `backup` → `history/history`; `pdf-import` (tests) → `pdf`, `cv-editor`.
+- `localStorage` access spread around: `useCVStorage`, `useCVHistory`, `chatHistory`, `useAISettings`, `i18n/config`, `LanguageSelector`.
 
-## Tarefas (branch sugerida: `refactor/module-boundaries`)
+## Tasks (suggested branch: `refactor/module-boundaries`)
 
-- [ ] **A1 (S)** `src/shared/resume/` (domínio do currículo usado por várias features): mover `ResumeContent`, `contentOf`, `compareResumes` e o tipo `JobAnalysis`. Desfaz o ciclo `ai` ↔ `history`. Verif.: tsc, testes, nenhum import de `history` dentro de `ai` e vice-versa.
-- [ ] **A2 (S)** `index.ts` por feature com só o que outras partes usam (componentes de tela, hooks, funções públicas). `app/` e outras features importam só de `@/features/<nome>`.
-- [ ] **A3 (XS)** Regra no ESLint (`no-restricted-imports`, já usado no projeto) proibindo `@/features/*/*` fora da própria feature. Testes podem ser exceção.
-- [ ] **A4 (M)** Porta de armazenamento: `shared/storage` com `readJSON` / `writeJSON` (quota, JSON inválido) e cada feature com seu repositório (`cvRepository`, `historyRepository`, `chatRepository`, `settingsRepository`). Os hooks passam a usar o repositório; testes usam um armazenamento em memória.
-- [ ] **A5 (S)** Separar `domain` e `ui` dentro das features maiores (`ai`, `pdf-import`), só onde já há mistura: arquivos puros em `domain/`, componentes em `ui/`. Sem pasta vazia por convenção.
-- [ ] **Docs** `docs/architecture.md`: camadas, regra de importação e o que fica em `shared/`.
+- [ ] **A1 (S)** `src/shared/resume/` (resume domain used by several features): move `ResumeContent`, `contentOf`, `compareResumes` and the `JobAnalysis` type. Undoes the `ai` ↔ `history` cycle. Verif.: tsc, tests, no import of `history` inside `ai` and vice versa.
+- [ ] **A2 (S)** One `index.ts` per feature with only what other parts use (screen components, hooks, public functions). `app/` and other features import only from `@/features/<name>`.
+- [ ] **A3 (XS)** ESLint rule (`no-restricted-imports`, already used in the project) forbidding `@/features/*/*` outside the feature itself. Tests may be an exception.
+- [ ] **A4 (M)** Storage port: `shared/storage` with `readJSON` / `writeJSON` (quota, invalid JSON) and each feature with its repository (`cvRepository`, `historyRepository`, `chatRepository`, `settingsRepository`). The hooks use the repository; tests use an in-memory storage.
+- [ ] **A5 (S)** Split `domain` and `ui` inside the bigger features (`ai`, `pdf-import`), only where they are already mixed: pure files in `domain/`, components in `ui/`. No empty folder by convention.
+- [ ] **Docs** `docs/architecture.md`: layers, import rule and what goes into `shared/`.
 
-Ordem: A1 → A2 → A3 (cada um pequeno, sem mudança de comportamento); A4 e A5 depois, se ainda fizer sentido.
+Order: A1 → A2 → A3 (each one small, no behavior change); A4 and A5 later, if they still make sense.
 
 ## Why it was not done
 

@@ -1,62 +1,62 @@
-# Plano: tradução, histórico e chat de ajustes com IA
+# Plan: translation, history and an AI adjustment chat
 
-Status: OK, concluída nos [#12](https://github.com/klsio22/generate-curriculum-professional/pull/12), [#13](https://github.com/klsio22/generate-curriculum-professional/pull/13) e [#14](https://github.com/klsio22/generate-curriculum-professional/pull/14), com 2 itens para o futuro em [todo.md](todo.md).
+Status: OK, done in [#12](https://github.com/klsio22/generate-curriculum-professional/pull/12), [#13](https://github.com/klsio22/generate-curriculum-professional/pull/13) and [#14](https://github.com/klsio22/generate-curriculum-professional/pull/14), with 2 items for the future in [todo.md](todo.md).
 
-Tarefas: [todo.md](todo.md). Parte da `main` depois do merge da #11 (`fix/resume-adjustments`).
+Tasks: [todo.md](todo.md). Starts from `main` after #11 (`fix/resume-adjustments`) was merged.
 
-## Visão geral
+## Overview
 
-Três pedidos do usuário sobre o fluxo "Adaptar para vaga":
+Three user requests about the "Tailor to a job" flow:
 
-1. **Traduzir** um currículo PT ↔ EN, sob demanda ou automaticamente quando a vaga está em outro idioma.
-2. **Histórico** do que a IA gerou: o que mudou, para qual vaga, com qual modelo, e poder voltar a uma versão.
-3. **Chat** para pedir ajustes pontuais ("deixa o resumo mais curto") e informar fatos novos ("eu tenho esse requisito, estudei recentemente"), sem quebrar a regra de não inventar.
+1. **Translate** a resume PT ↔ EN, on demand or automatically when the job posting is in another language.
+2. **History** of what the AI generated: what changed, for which job, with which model, and the option to go back to a version.
+3. **Chat** to ask for small adjustments ("make the summary shorter") and to state new facts ("I have this requirement, I studied it recently"), without breaking the no-invention rule.
 
-A ordem é essa: o chat depende do histórico (para desfazer) e das travas de idioma (para não misturar línguas).
+The order is this one: the chat depends on the history (to undo) and on the language guards (to avoid mixing languages).
 
-## O que existe hoje (e os dois problemas encontrados)
+## What exists today (and the two problems found)
 
-- O "Adaptar para vaga" já tem **idioma de saída** (Automático = idioma da vaga, Português, Inglês). A tradução "automática" já existe em parte.
-- **Problema 1 — tradução pela metade.** `mergeTailoredCV` (`parse.ts`) sempre copia do currículo base: cargos, cursos, instituições, idiomas, datas e nomes de projeto. Então adaptar um currículo em PT para uma vaga em EN gera um currículo misturado: resumo e descrições em inglês, mas "Desenvolvedora de Software", "Ciência da Computação", "Inglês – Avançado" e "Atual" em português. Os tópicos da formação também: `mergeEducation` só aceita tópicos idênticos aos do original, então os traduzidos são descartados e voltam os em português.
-- **Problema 2 — títulos do PDF seguem a interface, não o currículo.** `CVDocument` e `pdfMetadata` usam `i18n.language`. Um currículo em inglês baixado com o app em português sai com "Experiência Profissional", "Formação Acadêmica" e metadados `pt-BR`.
-- Não existe histórico: o resultado da adaptação (análise, cobertura, mudanças, palavras faltando) é mostrado uma vez e se perde ao salvar; só ficam `meta.targetJob`, `company`, `keywords` e `sourceCvId`.
-- Não existe chat. O cliente (`chatJSON`) já aceita uma lista de mensagens, e as travas anti-invenção de `mergeTailoredCV` podem ser reaproveitadas.
+- "Tailor to a job" already has an **output language** (Automatic = the job's language, Portuguese, English). "Automatic" translation already partly exists.
+- **Problem 1: half translation.** `mergeTailoredCV` (`parse.ts`) always copies from the base resume: job titles, courses, institutions, languages, dates and project names. So tailoring a PT resume to an EN job produces a mixed resume: summary and descriptions in English, but "Desenvolvedora de Software", "Ciência da Computação", "Inglês (Avançado)" and "Atual" in Portuguese. The education topics too: `mergeEducation` only accepts topics identical to the original ones, so the translated ones are dropped and the Portuguese ones come back.
+- **Problem 2: PDF titles follow the interface, not the resume.** `CVDocument` and `pdfMetadata` use `i18n.language`. A resume in English downloaded with the app in Portuguese comes out with "Experiência Profissional", "Formação Acadêmica" and `pt-BR` metadata.
+- There is no history: the tailoring result (analysis, coverage, changes, missing keywords) is shown once and is lost on save; only `meta.targetJob`, `company`, `keywords` and `sourceCvId` remain.
+- There is no chat. The client (`chatJSON`) already takes a list of messages, and the anti-invention guards of `mergeTailoredCV` can be reused.
 
-## Decisões de arquitetura
+## Architecture decisions
 
-- **Idioma por currículo.** Novo campo `language?: 'pt-BR' | 'en'` em `CVData`. O PDF (títulos, rótulos, metadados) usa o idioma do currículo; sem o campo, usa o idioma da interface (compatível com currículos e backups antigos).
-- **Tradução cria um currículo novo**, como a adaptação: o original nunca muda. Prompt próprio, que traduz também cargos, cursos, idiomas e datas por extenso, e mantém nomes próprios (empresas, instituições, tecnologias, projetos). Travas em código: mesmos ids e quantidade de itens; empresa, instituição e contato copiados do original.
-- **Adaptar para outro idioma = traduzir + adaptar.** Quando o idioma de saída é diferente do idioma do currículo base, a adaptação passa pelas mesmas regras da tradução, para não sair misturado.
-- **Histórico guardado à parte** (`localStorage`, chave `cv-history`, por id do currículo), para o currículo continuar leve. Guarda só eventos da IA: adaptação, tradução, ajuste pelo chat e restauração. Edições manuais não viram versão, porque o salvamento automático a cada campo encheria o histórico. Limite de 20 entradas por currículo. O backup passa a incluir o histórico (nova versão do formato, aceitando backups antigos).
-- **Cada entrada do histórico** guarda: data, tipo, modelo, o conteúdo antes e depois (só as partes que a IA pode mudar), a lista de mudanças e, na adaptação, a vaga, a análise, a cobertura e as palavras que faltaram.
-- **Chat devolve uma proposta, não altera direto.** Resposta em JSON: `{ reply, patch, declaredFacts }`. O `patch` tem o mesmo formato da adaptação e passa pelas mesmas travas. O usuário vê a proposta como antes/depois por seção e escolhe "Aplicar" ou "Descartar". Aplicar cria uma entrada no histórico, então dá para desfazer.
-- **Fatos declarados.** Quando o usuário afirma algo novo ("aprendi GraphQL num curso em 2026"), o fato fica salvo no currículo (`meta.declaredFacts`) e vai no prompt como dado do usuário. A IA pode usar o currículo e esses fatos, e nada além disso. A tela mostra o que veio de fato declarado e oferece adicionar também ao currículo base.
-- **Privacidade:** o chat envia o mesmo que a adaptação (`resumeForPrompt`, sem dados de contato) mais as mensagens do usuário.
+- **Language per resume.** New field `language?: 'pt-BR' | 'en'` in `CVData`. The PDF (titles, labels, metadata) uses the resume's language; without the field, it uses the interface language (compatible with old resumes and backups).
+- **Translation creates a new resume**, like tailoring: the original never changes. Its own prompt, which also translates job titles, courses, languages and spelled out dates, and keeps proper names (companies, institutions, technologies, projects). Guards in code: same ids and number of items; company, institution and contact copied from the original.
+- **Tailoring to another language = translate + tailor.** When the output language differs from the base resume's language, tailoring follows the same rules as translation, so it does not come out mixed.
+- **History stored separately** (`localStorage`, key `cv-history`, by resume id), so the resume stays light. It keeps only AI events: tailoring, translation, chat adjustment and restore. Manual edits do not become versions, because the autosave on every field would fill the history. Limit of 20 entries per resume. The backup now includes the history (new format version, still accepting old backups).
+- **Each history entry** stores: date, type, model, the content before and after (only the parts the AI can change), the list of changes and, for tailoring, the job, the analysis, the coverage and the missing keywords.
+- **The chat returns a proposal, it does not change things directly.** JSON response: `{ reply, patch, declaredFacts }`. The `patch` has the same format as tailoring and goes through the same guards. The user sees the proposal as a before/after by section and picks "Apply" or "Discard". Applying creates a history entry, so it can be undone.
+- **Declared facts.** When the user states something new ("I learned GraphQL in a course in 2026"), the fact is saved in the resume (`meta.declaredFacts`) and goes into the prompt as user data. The AI may use the resume and these facts, and nothing else. The screen shows what came from a declared fact and offers to add it to the base resume too.
+- **Privacy:** the chat sends the same as tailoring (`resumeForPrompt`, without contact data) plus the user's messages.
 
-## Fatias e branches
+## Slices and branches
 
-| Branch | Tarefas | Entrega |
+| Branch | Tasks | Delivers |
 |---|---|---|
-| `feature/resume-translation` | T1–T3 | Idioma por currículo, traduzir PT ↔ EN, adaptação sem mistura de idiomas |
-| `feature/ai-history` | T4–T5 | Histórico das adaptações e traduções, com restaurar versão |
-| `feature/ai-refine-chat` | T6–T8 | Chat de ajustes com fatos declarados e atalho "Eu tenho isso" |
+| `feature/resume-translation` | T1 to T3 | Language per resume, translate PT ↔ EN, tailoring without mixed languages |
+| `feature/ai-history` | T4 and T5 | History of tailoring and translations, with version restore |
+| `feature/ai-refine-chat` | T6 to T8 | Adjustment chat with declared facts and the "I have this" shortcut |
 
-## Riscos e mitigações
+## Risks and mitigations
 
-| Risco | Impacto | Mitigação |
+| Risk | Impact | Mitigation |
 |---|---|---|
-| Modelo pequeno traduz nomes próprios ("Universidade Federal" → "Federal University") | Médio | Empresa e instituição copiadas do original em código; prompt com exemplos |
-| `localStorage` cheio (vaga de até 15 mil caracteres por entrada) | Médio | Limite de 20 entradas por currículo, guardar só as partes editáveis, aviso claro ao passar do limite do navegador |
-| Chat usado para inventar experiência | Alto | Só o `patch` é aplicado, pelas travas de `mergeTailoredCV`; fatos novos ficam visíveis e marcados na revisão |
-| Custo de tokens com conversas longas | Baixo | Mandar só as últimas mensagens e o currículo atual, não o histórico inteiro |
+| A small model translates proper names ("Universidade Federal" → "Federal University") | Medium | Company and institution copied from the original in code; prompt with examples |
+| Full `localStorage` (job posting of up to 15 thousand characters per entry) | Medium | Limit of 20 entries per resume, store only the editable parts, clear notice when the browser limit is exceeded |
+| Chat used to invent experience | High | Only the `patch` is applied, through the `mergeTailoredCV` guards; new facts are visible and flagged in the review |
+| Token cost with long conversations | Low | Send only the latest messages and the current resume, not the whole history |
 
-## Decisões do usuário (2026-11-18)
+## User decisions (2026-11-18)
 
-Todas as recomendações aceitas:
+All recommendations accepted:
 
-1. Traduzir sempre cria uma cópia.
-2. Fato declarado no chat: oferecer também adicionar ao currículo base, com confirmação.
-3. Histórico só de eventos da IA.
-4. O chat abre a partir do "Adaptar para vaga" (fluxo da IA), para qualquer currículo; com vaga vinculada, usa a vaga como contexto.
+1. Translating always creates a copy.
+2. A fact declared in the chat: also offer to add it to the base resume, with confirmation.
+3. History only of AI events.
+4. The chat opens from "Tailor to a job" (the AI flow), for any resume; with a linked job, it uses the job as context.
 
-Execução passo a passo: uma branch por vez, PR aberta ao fim de cada uma, antes de começar a próxima. A #11 já foi mergeada; `feature/resume-translation` parte da `main`.
+Step by step execution: one branch at a time, with the PR opened at the end of each one, before starting the next. #11 has been merged; `feature/resume-translation` starts from `main`.

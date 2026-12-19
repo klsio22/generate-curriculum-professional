@@ -1,62 +1,62 @@
-# Spec (próxima PR): Verificação de ATS
+# ATS check
 
-Status: OK, concluída no [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15).
+Status: OK, done in [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15).
 
-Branch: `feature/ats-check` (criada em 2026-11-18 a partir da main, worktree `.claude/worktrees/feature-ats-check`). Reaproveita `extractPdf` e `parseResume`.
+Branch: `feature/ats-check` (created on 2026-11-18 from main, worktree `.claude/worktrees/feature-ats-check`). Reuses `extractPdf` and `parseResume`.
 
-## Contexto
+## Context
 
-Ferramentas como Jobscan e Resume Worded simulam um ATS: extraem o texto do PDF, comparam palavras-chave com a vaga e checam formatação. Nenhuma testa um ATS real (Gupy, Workday, Greenhouse), e cada um lê de um jeito. A nota é sempre heurística; a tela deve dizer isso.
+Tools such as Jobscan and Resume Worded simulate an ATS: they extract the text from the PDF, compare keywords with the job and check the formatting. None of them tests a real ATS (Gupy, Workday, Greenhouse), and each one reads differently. The score is always heuristic; the screen should say so.
 
-## Proposta
+## Proposal
 
-1. **Ida e volta:** gerar o PDF do currículo aberto, extrair o texto e ler com o mesmo leitor da importação; comparar com os dados do formulário e mostrar o que uma máquina lê:
-   - nome, e-mail, telefone e links encontrados;
-   - seções reconhecidas pelos títulos;
-   - datas legíveis em cada experiência e formação;
-   - acentos e caracteres extraídos corretamente (fonte/encoding);
-   - ordem de leitura.
-2. **Palavras-chave da vaga:** colar a vaga e ver a cobertura (`keywords.ts`). Extração das palavras-chave com IA (já existe) ou lista digitada pelo usuário.
-3. **Checagens simples:** número de páginas, seções vazias, itens sem data, metadados do PDF, nome do arquivo.
+1. **Round trip:** generate the PDF of the open resume, extract the text and read it with the same reader as the import; compare with the form data and show what a machine reads:
+   - name, email, phone and links found;
+   - sections recognized by their titles;
+   - readable dates in each experience and education entry;
+   - accents and characters extracted correctly (font/encoding);
+   - reading order.
+2. **Job keywords:** paste the job posting and see the coverage (`keywords.ts`). Keyword extraction with AI (already exists) or a list typed by the user.
+3. **Simple checks:** number of pages, empty sections, items without a date, PDF metadata, file name.
 
-## Em aberto
+## Open
 
-- Onde fica a tela: botão no cabeçalho ou etapa extra no "Adaptar para vaga".
-- Se a nota é um número ou só uma lista de itens ok / atenção.
+- Where the screen goes: a button in the header or an extra step in "Tailor to a job".
+- Whether the score is a number or just a list of ok / attention items.
 
 
-## Fase 1 (pedido de 2026-11-18): modelo de exemplo pronto para ATS
+## Phase 1 (request from 2026-11-18): sample template ready for ATS
 
-Objetivo do usuário: o currículo de exemplo (`defaultCV.ts`) passar em "100% das ATS".
+User's goal: the sample resume (`defaultCV.ts`) should pass "100% of ATSs".
 
-Não existe nota oficial de ATS: cada sistema (Gupy, Workday, Greenhouse...) lê de um jeito e a pontuação de palavras-chave depende da vaga. O que dá para garantir e medir é **100% de uma lista de requisitos de leitura**, verificada por teste automático (gerar o PDF, extrair o texto, ler com `parseResume` e conferir campo a campo).
+There is no official ATS score: each system (Gupy, Workday, Greenhouse...) reads differently and keyword scoring depends on the job. What can be guaranteed and measured is **100% of a list of reading requirements**, checked by an automated test (generate the PDF, extract the text, read it with `parseResume` and compare field by field).
 
-### Diagnóstico do PDF atual (pdftotext/pdffonts do modelo)
+### Diagnosis of the current PDF (pdftotext/pdffonts on the template)
 
-Já atende: uma coluna, texto real selecionável, ordem de leitura correta, títulos de seção padrão, sem tabelas nem imagens com texto, fontes padrão (Helvetica) com acentos extraídos certo, metadados (Title, Author, Keywords).
+Already meets: one column, real selectable text, correct reading order, standard section titles, no tables or images with text, standard fonts (Helvetica) with accents extracted correctly, metadata (Title, Author, Keywords).
 
-Problemas no conteúdo do exemplo:
+Problems in the sample content:
 
-| # | Problema | Correção proposta |
+| # | Problem | Proposed fix |
 |---|---|---|
-| A1 | Links saem como "usuario-linkedin", "usuario", "meu-portfolio": quem lê só o texto perde o endereço | Nome a exibir = endereço curto (`linkedin.com/in/catarina-dantas`, `github.com/catarinadantas`, `catarinadantas.dev`) |
-| A2 | Endereço vazio: ATS filtra por cidade | `São José dos Campos, SP` |
-| A3 | Datas no futuro (2026 a 2038): tempo de experiência impossível | Datas passadas e coerentes (formação 2014–2020, experiência 2018–Atual) |
-| A4 | Formatos de data misturados ("Maio de 2030" e "Jan 2034") | Um só formato: `Mai 2020` |
-| A5 | Telefone fora do padrão BR ("(12) 456-7890") | `(12) 98765-4321` |
-| A6 | Tópicos da formação em inglês num currículo pt-BR | Traduzir |
-| A7 | Competências genéricas, sem as tecnologias citadas no perfil (C#, Java, Ruby) | Lista de hard skills coerente com perfil e experiências |
-| A8 | Experiências sem marcadores; competências interpessoais em parágrafos longos na 1ª pessoa | Subtítulo "Principais resultados:" + itens com • (depende de `refactor/pdf-description`); interpessoais em itens curtos |
-| A9 | Cargo em CAIXA ALTA no formulário | `Desenvolvedora de Software` (o PDF já estiliza) |
+| A1 | Links come out as "usuario-linkedin", "usuario", "meu-portfolio": whoever reads only the text loses the address | Display name = short address (`linkedin.com/in/catarina-dantas`, `github.com/catarinadantas`, `catarinadantas.dev`) |
+| A2 | Empty address: ATSs filter by city | `São José dos Campos, SP` |
+| A3 | Dates in the future (2026 to 2038): impossible length of experience | Past and consistent dates (education 2014 to 2020, experience 2018 to present) |
+| A4 | Mixed date formats ("Maio de 2030" and "Jan 2034") | One format only: `Mai 2020` |
+| A5 | Phone outside the Brazilian pattern ("(12) 456-7890") | `(12) 98765-4321` |
+| A6 | Education topics in English in a pt-BR resume | Translate |
+| A7 | Generic skills, without the technologies mentioned in the profile (C#, Java, Ruby) | A list of hard skills consistent with the profile and experiences |
+| A8 | Experiences without bullets; interpersonal skills in long first person paragraphs | "Principais resultados:" ("Key results:") subheading + items with • (depends on `refactor/pdf-description`); interpersonal skills as short items |
+| A9 | Job title in ALL CAPS in the form | `Desenvolvedora de Software` (the PDF already styles it) |
 
-### Tarefas
+### Tasks
 
-- [x] **F1** Teste "checklist ATS" (`atsChecklist.test.tsx`): PDF do exemplo → texto → `parseResume`; conferir contato completo (e-mail, telefone, cidade, URLs legíveis no texto), seções reconhecidas, datas legíveis e no passado, um formato de data, sem campos vazios, nenhum caractere perdido.
-- [x] **F2** Ajustar `defaultCV.ts` (A1–A9) até o F1 passar; atualizar `roundTrip.test.tsx` se depender do texto antigo.
-- [x] **F3** Docs: requisitos de ATS que o modelo atende, em `docs/`.
-- [x] Fase 2: tela "Analisar para ATS" no menu ▾ da IA, lista com contagem (decidido em 2026-11-18), `src/features/ats/`.
+- [x] **F1** "ATS checklist" test (`atsChecklist.test.tsx`): sample PDF → text → `parseResume`; check complete contact (email, phone, city, readable URLs in the text), recognized sections, readable dates in the past, one date format, no empty fields, no lost characters.
+- [x] **F2** Adjust `defaultCV.ts` (A1 to A9) until F1 passes; update `roundTrip.test.tsx` if it depends on the old text.
+- [x] **F3** Docs: ATS requirements the template meets, in `docs/`.
+- [x] Phase 2: "Analyze for ATS" screen in the AI ▾ menu, list with counts (decided on 2026-11-18), `src/features/ats/`.
 
-### Em aberto
+### Open
 
-- A8 usa os itens com • da `refactor/pdf-description`: fazer a Fase 1 depois do merge dela, ou rebasear.
-- A1 só no exemplo, ou também mudar o PDF para sempre imprimir o endereço do link (perde o "nome a exibir").
+- A8 uses the • items from `refactor/pdf-description`: do Phase 1 after it is merged, or rebase.
+- A1 only in the sample, or also change the PDF to always print the link's address (loses the "display name").

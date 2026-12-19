@@ -1,36 +1,36 @@
-# Funções que montam JSX dentro dos componentes
+# Functions that build JSX inside components
 
-Status: OK, concluída em commits direto na `main` (`1f0f64a`, `cb8a043`, `a1e8b8f`).
+Status: OK, done in commits straight to `main` (`1f0f64a`, `cb8a043`, `a1e8b8f`).
 
-Anotado em 2026-11-18, a pedido do usuário, para ver mais à frente. Nada foi mudado ainda.
+Noted on 2026-11-18, at the user's request, to look at later. Nothing had been changed at that point.
 
-## Contexto
+## Context
 
-Alguns componentes definem, dentro do próprio corpo, funções que montam JSX (`renderDescription`, `field`, `itemGrid`...). Funcionam, mas:
+Some components define, inside their own body, functions that build JSX (`renderDescription`, `field`, `itemGrid`...). They work, but:
 
-- são recriadas a cada renderização e não aparecem como componentes no React DevTools;
-- misturam regra (interpretar texto, escolher campos) com desenho, e a regra só é testada indiretamente;
-- crescem junto com o componente (`CVDocument.tsx` tem 294 linhas, `TailorJobModal.tsx` 400).
+- they are recreated on every render and do not show up as components in React DevTools;
+- they mix rules (parsing text, choosing fields) with drawing, and the rule is only tested indirectly;
+- they grow with the component (`CVDocument.tsx` has 294 lines, `TailorJobModal.tsx` 400).
 
-## Onde acontece
+## Where it happens
 
-| Arquivo | Função | O que fazer |
+| File | Function | What to do |
 |---|---|---|
-| `src/features/pdf/CVDocument.tsx` (`renderDescription`, chamada 3 vezes) | Interpreta o texto (linha terminada em `:` vira subtítulo, as seguintes viram itens) e desenha | **Prioridade.** Separar em `parseDescription(text)` puro (em `textUtils.ts`, com testes) que devolve blocos `{ kind: 'subheading' \| 'item' \| 'paragraph', text }`, e um componente `<Description text />` no nível do módulo |
-| `src/features/cv-editor/CVForm.tsx` (`field`, `itemGrid`) | Só repassam `control`, `t` e `onSave` | Virar componentes (`<SpecField>`, `<ItemGrid>`) que recebem esses valores por props |
-| `src/features/backup/BackupMenu.tsx` (`itemLabel`) | Não usa nada do componente | Mover para fora do componente |
-| `TranslateModal.tsx` (`renderFooter`), `TailorJobModal.tsx` (`footers`), `ModelCombobox.tsx` (`emptyContent`) | Dependem do estado do componente | Aceitável como está; revisar só se os componentes crescerem |
+| `src/features/pdf/CVDocument.tsx` (`renderDescription`, called 3 times) | Parses the text (a line ending in `:` becomes a subheading, the following ones become items) and draws it | **Priority.** Split into a pure `parseDescription(text)` (in `textUtils.ts`, with tests) that returns `{ kind: 'subheading' \| 'item' \| 'paragraph', text }` blocks, and a module level `<Description text />` component |
+| `src/features/cv-editor/CVForm.tsx` (`field`, `itemGrid`) | They only pass on `control`, `t` and `onSave` | Turn them into components (`<SpecField>`, `<ItemGrid>`) that get these values as props |
+| `src/features/backup/BackupMenu.tsx` (`itemLabel`) | Uses nothing from the component | Move it out of the component |
+| `TranslateModal.tsx` (`renderFooter`), `TailorJobModal.tsx` (`footers`), `ModelCombobox.tsx` (`emptyContent`) | Depend on the component's state | Acceptable as they are; revisit only if the components grow |
 
-Fora da conta: `menuItemsFor` (Sidebar) e `columns` (TailorResultView) são configuração no formato que o antd pede.
+Not counted: `menuItemsFor` (Sidebar) and `columns` (TailorResultView) are configuration in the format antd asks for.
 
-## Achado no `renderDescription`
+## Finding in `renderDescription`
 
-Os ramos "item dentro de subtítulo" e "parágrafo" usam o mesmo estilo (`styles.bulletItem`). O recuo que `docs/components.md` descreve ("lines after it are indented items") não acontece no PDF, e o estado `isInsideSubheading` não muda nada visualmente. Na refatoração, decidir com o usuário: criar um estilo de item recuado (com marcador?) ou simplificar a regra e a documentação.
+The "item inside a subheading" and "paragraph" branches use the same style (`styles.bulletItem`). The indentation that `docs/components.md` describes ("lines after it are indented items") does not happen in the PDF, and the `isInsideSubheading` state changes nothing visually. In the refactor, decide with the user: create an indented item style (with a bullet?) or simplify the rule and the documentation.
 
-## Tarefas (branch sugerida: `refactor/pdf-description`)
+## Tasks (suggested branch: `refactor/pdf-description`)
 
-- [x] **R1 (S)** `parseDescription` puro + testes (subtítulo, itens até a linha vazia, parágrafos, linhas em branco, espaços).
-- [x] **R2 (S)** `<Description>` no `CVDocument`, usando `parseDescription`; decidir o estilo do item recuado. Verif.: teste de ida e volta do PDF (`roundTrip.test.tsx`) continua passando; comparar o PDF antes/depois.
-- [x] **R3 (S)** `CVForm`: `field` e `itemGrid` como componentes. Verif.: formulário igual em captura de tela; salvamento ao sair do campo continua funcionando.
-- [x] **R4 (XS)** `BackupMenu`: `itemLabel` fora do componente.
-- [x] Docs: `docs/components.md` (CVDocument e CVForm).
+- [x] **R1 (S)** Pure `parseDescription` + tests (subheading, items up to the blank line, paragraphs, blank lines, spaces).
+- [x] **R2 (S)** `<Description>` in `CVDocument`, using `parseDescription`; decide the indented item style. Verif.: the PDF round trip test (`roundTrip.test.tsx`) keeps passing; compare the PDF before and after.
+- [x] **R3 (S)** `CVForm`: `field` and `itemGrid` as components. Verif.: same form in a screenshot; saving on field blur keeps working.
+- [x] **R4 (XS)** `BackupMenu`: `itemLabel` outside the component.
+- [x] Docs: `docs/components.md` (CVDocument and CVForm).

@@ -1,38 +1,38 @@
-# TODO — Adaptar currículo para vaga com IA
+# TODO: Tailor a resume to a job with AI
 
-Plano completo: [spec.md](spec.md). Branch: `feature/ai-job-tailoring` (PR empilhado sobre `chore/update-dependencies`, PR #6).
+Full plan: [spec.md](spec.md). Branch: `feature/ai-job-tailoring` (PR stacked on `chore/update-dependencies`, PR #6).
 
-## Fase 1 — Fundação
-- [x] T0 (M) Reorganizar src/ por funcionalidade: só main.tsx na raiz; app/, features/ (cv-editor, pdf, backup, ai), shared/, styles/, types/; alias @/; remover assets/react.svg; atualizar README e docs (commit próprio, sem mudar comportamento)
-- [x] T1 (XS) Vitest: devDependency, script `test`, teste trivial passando
-- [x] T2 (M) Cliente de IA + configurações: types, client, useAISettings, AISettingsModal, Modal (footer/size/a11y), botão no header, i18n; "Testar conexão" com OpenRouter
+## Phase 1: Foundation
+- [x] T0 (M) Reorganize src/ by feature: only main.tsx at the root; app/, features/ (cv-editor, pdf, backup, ai), shared/, styles/, types/; @/ alias; remove assets/react.svg; update README and docs (its own commit, no behavior change)
+- [x] T1 (XS) Vitest: devDependency, `test` script, one trivial test passing
+- [x] T2 (M) AI client and settings: types, client, useAISettings, AISettingsModal, Modal (footer/size/a11y), header button, i18n; "Test connection" with OpenRouter
 
 ### Checkpoint 1
 - [x] `npm test`, `npm run lint`, `npm run build` ok
-- [~] Conexão real com OpenRouter: CORS e erro de chave inválida verificados no navegador; falta testar com chave real (usuário)
-- [ ] Revisão com o usuário
+- [~] Real connection with OpenRouter: CORS and the invalid key error checked in the browser; testing with a real key is still pending (user)
+- [ ] Review with the user
 
-## Fase 2 — Fluxo principal
-- [x] T3 (M) Análise da vaga: prompt, extractJSON/parseJobAnalysis (+ retry), TailorJobModal etapa 1
-- [x] T4 (M) Currículo adaptado: prompt, mergeTailoredCV (travas anti-invenção), addCV, campo meta, etapa 2
+## Phase 2: Main flow
+- [x] T3 (M) Job analysis: prompt, extractJSON/parseJobAnalysis (+ retry), TailorJobModal step 1
+- [x] T4 (M) Tailored resume: prompt, mergeTailoredCV (anti-invention guards), addCV, meta field, step 2
 
 ### Checkpoint 2
-- [x] Fluxo vaga → currículo novo → PDF funcionando; base intacto (com API simulada no navegador)
-- [ ] Revisão com o usuário
+- [x] Flow job → new resume → PDF working; base untouched (with a simulated API in the browser)
+- [ ] Review with the user
 
-## Fase 3 — Qualidade do resultado
-- [x] T5 (S) Cobertura de palavras-chave (features/ai/keywords.ts + painel)
-- [x] T6 (S) Metadados do PDF + nome do arquivo
-- [x] T7 (S) Revisão antes/depois por seção
-- [x] T8 (S) Docs (docs/ai-job-tailoring.md, README, textos en)
-- [x] T9 (M) Backup claro: "Salvar backup"/"Restaurar backup" em menu explicativo; restaurar com prévia + opção "Adicionar" (padrão) ou "Substituir tudo"; feedback acessível no lugar de alert(); features/backup/backup.ts + testes; docs/import-export-json.md (independente da IA, pode ser feita depois da T2)
+## Phase 3: Quality of the result
+- [x] T5 (S) Keyword coverage (features/ai/keywords.ts + panel)
+- [x] T6 (S) PDF metadata and file name
+- [x] T7 (S) Before/after review by section
+- [x] T8 (S) Docs (docs/ai-job-tailoring.md, README, en texts)
+- [x] T9 (M) Clear backup: "Save backup"/"Restore backup" in an explanatory menu; restore with a preview and the "Add" (default) or "Replace everything" option; accessible feedback instead of alert(); features/backup/backup.ts + tests; docs/import-export-json.md (independent of the AI, can be done after T2)
 
-### Checkpoint final
-- [ ] Critérios de aceite + Definition of Done (.claude/references/definition-of-done.md)
-- [ ] Abrir PR de `feature/ai-job-tailoring`
+### Final checkpoint
+- [ ] Acceptance criteria and Definition of Done (.claude/references/definition-of-done.md)
+- [ ] Open the PR of `feature/ai-job-tailoring`
 
-## Pendências encontradas
-- [ ] Testar o fluxo completo com uma chave real do OpenRouter (usuário)
-- [x] Sidebar: botão dentro de botão na lista de currículos (HTML inválido, problema de acessibilidade; já existia)
-- [x] `npm audit`: alerta novo no picomatch (dependência de Vite/ESLint, só desenvolvimento), sem versão corrigida ainda
-- [ ] `index.html` com `lang="en"` fixo; deveria acompanhar o idioma escolhido
+## Issues found
+- [ ] Test the full flow with a real OpenRouter key (user)
+- [x] Sidebar: button inside a button in the resume list (invalid HTML, accessibility issue; it already existed)
+- [x] `npm audit`: new alert in picomatch (a Vite/ESLint dependency, development only), no fixed version yet
+- [ ] `index.html` with a fixed `lang="en"`; it should follow the chosen language

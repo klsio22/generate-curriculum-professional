@@ -1,36 +1,36 @@
-# Todo: componentizar a interface com Ant Design
+# Todo: build the interface from Ant Design components
 
-Plano: [spec.md](spec.md)
+Plan: [spec.md](spec.md)
 
-## Fase 1: base
-- [x] A1 (M) Instalar e configurar antd (provider, camadas CSS, tema, locale, remover daisyUI) + botões do header como prova
-- [x] A2 (S) `FormField` (Form.Item + Controller do RHF), autosave e troca de currículo
+## Phase 1: base
+- [x] A1 (M) Install and configure antd (provider, CSS layers, theme, locale, remove daisyUI) + header buttons as a proof
+- [x] A2 (S) `FormField` (Form.Item + RHF Controller), autosave and switching resumes
 
 ### Checkpoint 1
-- [x] Usuário aprova visual e tamanho do bundle (senão: plano B, componentes próprios com Tailwind)
+- [x] User approves the look and the bundle size (otherwise: plan B, the project's own components with Tailwind)
 
-## Fase 2: migrar telas
-- [x] A3 (M) Configurar IA (Select de modelos com busca substitui o ModelPicker)
-- [x] A4 (M) Adaptar para vaga
-- [x] A5 (M) CVForm: dados pessoais, objetivo, habilidades
-- [x] A6 (M) CVForm: listas
-- [x] A7 (M) Sidebar, backup, confirmações, message, idioma; remover Modal.tsx e Notice.tsx
+## Phase 2: migrate screens
+- [x] A3 (M) AI settings (model Select with search replaces ModelPicker)
+- [x] A4 (M) Tailor to a job
+- [x] A5 (M) CVForm: personal data, objective, skills
+- [x] A6 (M) CVForm: lists
+- [x] A7 (M) Sidebar, backup, confirmations, message, language; remove Modal.tsx and Notice.tsx
 
 ### Checkpoint 2
-- [x] Fluxo completo no navegador, só teclado incluso
-- [x] Capturas antes/depois
+- [x] Full flow in the browser, keyboard only included
+- [x] Before and after screenshots
 
-## Fase 3: manter
-- [x] A8 (XS) Regra `no-restricted-syntax` + docs
+## Phase 3: maintain
+- [x] A8 (XS) `no-restricted-syntax` rule + docs
 
-### Checkpoint final
-- [x] Testes, lint, build, Definition of Done
-- [ ] Usuário revisa e faz o commit (`/commit`)
+### Final checkpoint
+- [x] Tests, lint, build, Definition of Done
+- [ ] User reviews and commits (`/commit`)
 
-## Notas da implementação (2026-11-18)
+## Implementation notes (2026-11-18)
 
-- Branch `refactor/antd-components`, a partir de `feature/ai-job-tailoring`.
-- Checkpoint 1 pulado: o usuário pediu para migrar todos os componentes de uma vez.
-- Hover dos botões mais escuro e texto 500 (pedido do usuário); PT/EN selecionado com fundo índigo.
-- Bundle: antd ~354 KB gzip em chunk próprio (`antd`). Possível melhoria: carregar as janelas de IA sob demanda (React.lazy).
-- Pendente antigo: o botão de abrir a lista cobre o começo do título no cabeçalho.
+- Branch `refactor/antd-components`, from `feature/ai-job-tailoring`.
+- Checkpoint 1 skipped: the user asked to migrate all components at once.
+- Darker button hover and 500 weight text (user request); PT/EN selected with an indigo background.
+- Bundle: antd about 354 KB gzip in its own chunk (`antd`). Possible improvement: load the AI windows on demand (React.lazy).
+- Old pending issue: the button that opens the list covers the start of the title in the header.

@@ -1,81 +1,81 @@
-# TODO — Tradução, histórico e chat de ajustes com IA
+# TODO: Translation, history and an AI adjustment chat
 
-Plano: [spec.md](spec.md). Verificação padrão de cada tarefa: `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`, Sonar nos arquivos alterados.
+Plan: [spec.md](spec.md). Standard verification for each task: `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`, Sonar on the changed files.
 
-## Fase 1 — Idioma e tradução (`feature/resume-translation`)
+## Phase 1: Language and translation (`feature/resume-translation`)
 
-- [x] **T1 (M) Idioma por currículo.** Campo `locale` em `CVData` (nome `language` confundiria com a seção Idiomas); seletor PT/EN no card "Nome do documento"; `CVDocument` e `pdfMetadata` usam o idioma do currículo (padrão: idioma da interface); backup e importação de PDF preenchem o campo.
-  - Aceite: currículo em EN baixado com a interface em PT sai com títulos e metadados em inglês; currículos e backups antigos continuam abrindo iguais.
-  - Verif.: testes de `pdfMetadata` e do backup; teste de ida e volta da importação em EN.
-  - Arquivos: `types/cv.ts`, `CVDocument.tsx`, `pdfMetadata.ts`, `App.tsx`, `backup.ts`.
-  - Depende de: nada.
+- [x] **T1 (M) Language per resume.** `locale` field in `CVData` (the name `language` would be confused with the Languages section); PT/EN selector in the "Document name" card; `CVDocument` and `pdfMetadata` use the resume's language (default: the interface language); backup and PDF import fill in the field.
+  - Acceptance: a resume in EN downloaded with the interface in PT comes out with titles and metadata in English; old resumes and backups still open the same.
+  - Verif.: tests of `pdfMetadata` and of the backup; PDF import round trip test in EN.
+  - Files: `types/cv.ts`, `CVDocument.tsx`, `pdfMetadata.ts`, `App.tsx`, `backup.ts`.
+  - Depends on: nothing.
 
-- [x] **T2 (M) Traduzir currículo.** Item "Traduzir para inglês / português" no ⋯ da lista; prompt de tradução (cargos, cursos, idiomas, datas por extenso; nomes próprios mantidos); `mergeTranslatedCV` com travas (mesmos ids e itens, empresa, instituição e contato do original); revisão antes/depois; salva como cópia com `locale` e `meta.sourceCvId`.
-  - Aceite: nenhum texto do idioma antigo sobra nos campos traduzíveis; empresas e instituições iguais ao original; o original não muda.
-  - Verif.: testes do merge (ids extras descartados, campos protegidos); manual com um currículo real PT → EN → PT.
-  - Arquivos: `ai/prompts.ts`, `ai/parse.ts`, `ai/translateResume.ts` (novo), `ai/TranslateModal.tsx` (novo), `Sidebar.tsx`.
-  - Depende de: T1.
+- [x] **T2 (M) Translate a resume.** "Translate to English / Portuguese" item in the list's ⋯ menu; translation prompt (job titles, courses, languages, spelled out dates; proper names kept); `mergeTranslatedCV` with guards (same ids and items, company, institution and contact from the original); before/after review; saved as a copy with `locale` and `meta.sourceCvId`.
+  - Acceptance: no text in the old language is left in the translatable fields; companies and institutions equal to the original; the original does not change.
+  - Verif.: merge tests (extra ids dropped, protected fields); manual with a real resume PT → EN → PT.
+  - Files: `ai/prompts.ts`, `ai/parse.ts`, `ai/translateResume.ts` (new), `ai/TranslateModal.tsx` (new), `Sidebar.tsx`.
+  - Depends on: T1.
 
-- [x] **T3 (S) Adaptar sem misturar idiomas.** Quando o idioma de saída for diferente do idioma do currículo base, a adaptação traduz também os campos protegidos (mesmas regras da T2); o currículo salvo recebe `locale`.
-  - Aceite: currículo PT adaptado para uma vaga em EN sai todo em inglês, com as mesmas travas anti-invenção.
-  - Verif.: teste do merge com idioma diferente; manual com vaga real em inglês.
-  - Arquivos: `ai/jobTailoring.ts`, `ai/parse.ts`, `ai/TailorJobModal.tsx`.
-  - Depende de: T2.
+- [x] **T3 (S) Tailor without mixing languages.** When the output language differs from the base resume's language, tailoring also translates the protected fields (same rules as T2); the saved resume gets `locale`.
+  - Acceptance: a PT resume tailored to an EN job comes out entirely in English, with the same anti-invention guards.
+  - Verif.: merge test with a different language; manual with a real job posting in English.
+  - Files: `ai/jobTailoring.ts`, `ai/parse.ts`, `ai/TailorJobModal.tsx`.
+  - Depends on: T2.
 
 ### Checkpoint 1
-- [x] Verificação padrão ok; fluxo PT → EN conferido no navegador com IA simulada
-- [x] Conferir com chave real (usuário)
-- [x] PR #12 `feature/resume-translation` aberta
-- [x] Revisão e merge da #12 (usuário)
+- [x] Standard verification ok; PT → EN flow checked in the browser with a simulated AI
+- [x] Check with a real key (user)
+- [x] PR #12 `feature/resume-translation` opened
+- [x] Review and merge of #12 (user)
 
-## Fase 2 — Histórico (`feature/ai-history`)
+## Phase 2: History (`feature/ai-history`)
 
-- [x] **T4 (M) Registrar eventos da IA.** `useCVHistory` (chave `cv-history`, limite de 20 por currículo); adaptação e tradução gravam a entrada (antes/depois, mudanças, vaga, análise, cobertura, palavras faltando, modelo); excluir currículo apaga o histórico dele; backup v2 com histórico, lendo também o v1.
-  - Aceite: depois de adaptar, a entrada existe com tudo o que a tela de resultado mostrava; backup antigo restaura sem erro.
-  - Verif.: testes do hook (limite, exclusão) e do backup v1/v2.
-  - Arquivos: `cv-editor/useCVHistory.ts` (novo), `backup/backup.ts`, `App.tsx`, `ai/TailorJobModal.tsx`.
-  - Depende de: T3.
+- [x] **T4 (M) Record AI events.** `useCVHistory` (key `cv-history`, limit of 20 per resume); tailoring and translation write the entry (before/after, changes, job, analysis, coverage, missing keywords, model); deleting a resume deletes its history; backup v2 with history, also reading v1.
+  - Acceptance: after tailoring, the entry exists with everything the result screen showed; an old backup restores without errors.
+  - Verif.: hook tests (limit, deletion) and backup v1/v2 tests.
+  - Files: `cv-editor/useCVHistory.ts` (new), `backup/backup.ts`, `App.tsx`, `ai/TailorJobModal.tsx`.
+  - Depends on: T3.
 
-- [x] **T5 (M) Tela de histórico.** Item "Histórico" no ⋯; `Drawer` com linha do tempo; cada entrada abre o antes/depois por seção (reaproveitando a comparação do `TailorResultView`), a vaga e as palavras-chave; "Restaurar esta versão" cria uma entrada nova em vez de apagar.
-  - Aceite: dá para ver o que a IA mudou em cada adaptação e voltar a uma versão anterior; navegação por teclado e leitor de tela.
-  - Verif.: manual: adaptar, editar à mão, restaurar; conferir que o restaurar também vira entrada.
-  - Arquivos: `cv-editor/HistoryDrawer.tsx` (novo), `ai/TailorResultView.tsx` (extrair a comparação), `Sidebar.tsx`, i18n.
-  - Depende de: T4.
+- [x] **T5 (M) History screen.** "History" item in the ⋯ menu; `Drawer` with a timeline; each entry opens the before/after by section (reusing the comparison from `TailorResultView`), the job and the keywords; "Restore this version" creates a new entry instead of deleting.
+  - Acceptance: you can see what the AI changed in each tailoring and go back to a previous version; keyboard and screen reader navigation.
+  - Verif.: manual: tailor, edit by hand, restore; check that the restore also becomes an entry.
+  - Files: `cv-editor/HistoryDrawer.tsx` (new), `ai/TailorResultView.tsx` (extract the comparison), `Sidebar.tsx`, i18n.
+  - Depends on: T4.
 
 ### Checkpoint 2
-- [x] Verificação padrão ok; histórico conferido no navegador com IA simulada (backup v1/v2 coberto por testes)
-- [x] PR #13 `feature/ai-history` aberta, empilhada sobre a #12
-- [x] Revisão e merge (usuário)
+- [x] Standard verification ok; history checked in the browser with a simulated AI (backup v1/v2 covered by tests)
+- [x] PR #13 `feature/ai-history` opened, stacked on #12
+- [x] Review and merge (user)
 
-## Fase 3 — Chat de ajustes (`feature/ai-refine-chat`)
+## Phase 3: Adjustment chat (`feature/ai-refine-chat`)
 
-- [x] **T6 (M) Motor do chat.** `refineResume(settings, cv, messages, { job, declaredFacts })` → `{ reply, patch, declaredFacts }`; prompt com o currículo atual, a vaga (se houver) e os fatos declarados como dados do usuário; `patch` aplicado por `mergeTailoredCV`; só as últimas mensagens vão no pedido.
-  - Aceite: pedido de ajuste devolve proposta válida; pedido para inventar algo não declarado não entra no currículo.
-  - Verif.: testes de parse e merge do `patch`, de fatos declarados e de corte das mensagens antigas.
-  - Arquivos: `ai/prompts.ts`, `ai/parse.ts`, `ai/refineResume.ts` (novo), `types/cv.ts`.
-  - Depende de: T4.
+- [x] **T6 (M) Chat engine.** `refineResume(settings, cv, messages, { job, declaredFacts })` → `{ reply, patch, declaredFacts }`; prompt with the current resume, the job (if any) and the declared facts as user data; `patch` applied by `mergeTailoredCV`; only the latest messages go in the request.
+  - Acceptance: an adjustment request returns a valid proposal; a request to invent something not declared does not get into the resume.
+  - Verif.: tests of parsing and merging the `patch`, of declared facts and of cutting old messages.
+  - Files: `ai/prompts.ts`, `ai/parse.ts`, `ai/refineResume.ts` (new), `types/cv.ts`.
+  - Depends on: T4.
 
-- [x] **T7 (M) Painel do chat.** Botão "Ajustar com IA" no currículo aberto; `Drawer` à direita com as mensagens; cada proposta aparece como antes/depois com "Aplicar" / "Descartar"; aplicar grava no histórico; fatos novos aparecem marcados, com a opção de adicionar também ao currículo base.
-  - Aceite: ajuste aplicado aparece no formulário e no preview e pode ser desfeito pelo histórico.
-  - Verif.: manual com chave real (ajustar o resumo, declarar uma habilidade nova); teclado e leitor de tela.
-  - Arquivos: `ai/RefineChatDrawer.tsx` (novo), `App.tsx`, `AppHeader.tsx`, i18n.
-  - Depende de: T5, T6.
+- [x] **T7 (M) Chat panel.** "Adjust with AI" button on the open resume; `Drawer` on the right with the messages; each proposal shows as a before/after with "Apply" / "Discard"; applying writes to the history; new facts show up flagged, with the option to also add them to the base resume.
+  - Acceptance: an applied adjustment shows up in the form and in the preview and can be undone through the history.
+  - Verif.: manual with a real key (adjust the summary, declare a new skill); keyboard and screen reader.
+  - Files: `ai/RefineChatDrawer.tsx` (new), `App.tsx`, `AppHeader.tsx`, i18n.
+  - Depends on: T5, T6.
 
-- [x] **T8 (S) Atalho "Eu tenho isso".** Nas palavras que faltaram (resultado da adaptação e histórico), cada uma ganha "Eu tenho isso", que abre o chat com a mensagem pronta para completar ("Tenho experiência com X: …").
-  - Aceite: a partir de uma lacuna da vaga, o usuário chega ao currículo ajustado sem digitar o contexto todo.
-  - Verif.: manual a partir de uma adaptação com palavras faltando.
-  - Arquivos: `ai/TailorResultView.tsx`, `cv-editor/HistoryDrawer.tsx`, `ai/RefineChatDrawer.tsx`.
-  - Depende de: T7.
+- [x] **T8 (S) "I have this" shortcut.** In the missing keywords (tailoring result and history), each one gets "I have this", which opens the chat with a ready message to complete ("I have experience with X: …").
+  - Acceptance: starting from a gap in the job, the user reaches the adjusted resume without typing the whole context.
+  - Verif.: manual from a tailoring with missing keywords.
+  - Files: `ai/TailorResultView.tsx`, `cv-editor/HistoryDrawer.tsx`, `ai/RefineChatDrawer.tsx`.
+  - Depends on: T7.
 
 ### Checkpoint 3
-- [x] Verificação padrão ok; fluxo vaga → adaptação → lacuna → chat → aplicar conferido no navegador com IA simulada
+- [x] Standard verification ok; flow job → tailoring → gap → chat → apply checked in the browser with a simulated AI
 - [x] Docs: `docs/ai-job-tailoring.md`, `docs/components.md`, README
-- [x] PR #14 `feature/ai-refine-chat` aberta, empilhada sobre a #13
-- [x] Conferir as três etapas com chave real (usuário)
-- [x] Revisão e merge de #12 → #13 → #14 (usuário)
+- [x] PR #14 `feature/ai-refine-chat` opened, stacked on #13
+- [x] Check the three steps with a real key (user)
+- [x] Review and merge of #12 → #13 → #14 (user)
 
-## Pendências anotadas
-- [x] Nome das cópias traduzidas acumula sufixos ("Nome (Português) (English)"): trocar o sufixo de idioma anterior em vez de somar (feito na #14)
-- [x] Histórico de cópias feitas antes da #13 fica vazio (esperado; não há como reconstruir)
-- [ ] Refatoração das funções que montam JSX dentro de componentes: [005-code-structure](../005-code-structure/spec.md)
-- [ ] Preview com visualizador próprio (`pdfjs-dist`, já usado na importação) em vez do visualizador nativo do navegador: fundo claro (#F4F4F5) com sombra na folha, e a pílula de zoom e página (- 100% + | Pág 1/2) pedida antes. O fundo escuro atual vem do visualizador do Chrome dentro do iframe e não muda com CSS.
+## Noted issues
+- [x] Names of translated copies pile up suffixes ("Name (Português) (English)"): replace the previous language suffix instead of adding (done in #14)
+- [x] History of copies made before #13 is empty (expected; there is no way to rebuild it)
+- [x] Refactor the functions that build JSX inside components: done in [005-code-structure](../005-code-structure/spec.md)
+- [ ] Preview with its own viewer (`pdfjs-dist`, already used in the import) instead of the browser's native viewer: light background (#F4F4F5) with a shadow on the page, and the zoom and page pill (- 100% + | Page 1/2) asked for before. The current dark background comes from Chrome's viewer inside the iframe and cannot be changed with CSS. Moved to [008](../008-pending-items/spec.md) (P4).
