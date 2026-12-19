@@ -6,6 +6,24 @@
 
 🚀 **Live demo:** [generate-curriculum-professional.vercel.app](https://generate-curriculum-professional.vercel.app/)
 
+### **Screenshots**
+
+Editor with the live A4 preview (Portuguese interface):
+
+![Resume editor with the live PDF preview, Portuguese interface](docs/images/editor-pt-br.png)
+
+The same screen with the interface in English:
+
+![Resume editor with the interface in English](docs/images/editor-en.png)
+
+Sidebar with the saved resumes, AI settings and backup:
+
+![Sidebar listing the saved resumes](docs/images/sidebar.png)
+
+ATS check: the app renders the PDF, reads the text back and checks each rule:
+
+![ATS check drawer with all rules passing](docs/images/ats-check.png)
+
 ---
 
 ## **✨ Main Features**
@@ -48,7 +66,8 @@ Vitest .................... Unit tests
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/curriculum-generator.git
+git clone https://github.com/klsio22/generate-curriculum-professional.git
+cd generate-curriculum-professional
 
 # Install dependencies
 npm install
@@ -186,7 +205,7 @@ Each feature started as a written plan in [`specs/`](specs/README.md) (context, 
 
 ## **📄 License**
 
-MIT © 2024 Klesio
+[MIT](LICENSE) © 2024 Klesio
 
 ---
 
