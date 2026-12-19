@@ -4,12 +4,13 @@ This directory centralizes the technical documentation for the resume generator 
 
 ## Contents
 
-- [Overview](./arquitetura.md)
-- [Components](./componentes.md)
-- [Dependencies and libraries](./dependencias.md)
+- [Overview](./architecture.md)
+- [Components](./components.md)
+- [Dependencies and libraries](./dependencies.md)
 - [Backup (save and restore)](./import-export-json.md)
-- [Tailor a resume to a job (AI)](./ia-adaptacao-vaga.md)
-- [How AI was used to build this project (pt-BR)](./uso-de-ia.md)
+- [Tailor a resume to a job (AI)](./ai-job-tailoring.md)
+- [Import a resume from PDF](./pdf-import.md)
+- [How AI was used to build this project](./ai-usage.md)
 - [ATS readiness](./ats.md)
 
 ## Scope

@@ -53,4 +53,4 @@ Persistence uses two browser keys:
 - The PDF is generated from the same data source used by the editor, preventing preview/export mismatch.
 - The application depends on `localStorage`, so data stays in the user's browser.
 - Restoring a backup asks whether to add the resumes or replace everything.
-- There is no back-end. The AI feature calls the provider directly from the browser with the user's key; see `ia-adaptacao-vaga.md`.
+- There is no back-end. The AI feature calls the provider directly from the browser with the user's key; see `ai-job-tailoring.md`.

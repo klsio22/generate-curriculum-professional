@@ -1,31 +1,40 @@
 # Specs
 
-Planos escritos antes de cada funcionalidade, com as tarefas marcadas conforme foram feitas. Cada plano virou uma branch e um pull request. Como esses documentos guiam o trabalho com IA, eles estão explicados em [docs/uso-de-ia.md](../docs/uso-de-ia.md).
+Plans written before each feature, with the tasks checked off as they were done. Each plan became a branch and a pull request. Since these documents guide the work with AI, they are explained in [docs/ai-usage.md](../docs/ai-usage.md).
 
-Antes de continuar qualquer trabalho, leia o [HANDOFF.md](HANDOFF.md), que registra onde a última tarefa parou.
+Before continuing any work, read [HANDOFF.md](HANDOFF.md), which records where the last task stopped.
 
-## Índice
+## Index
 
-| Assunto | Plano | Tarefas | Status | Pull request |
+| Spec | Topic | Tasks | Status | Pull request |
 |---|---|---|---|---|
-| Adaptar currículo para uma vaga com IA (BYOK, sem back-end) | [plan.md](plan.md) | [todo.md](todo.md) | Concluído | [#7](https://github.com/klsio22/generate-curriculum-professional/pull/7) (empilhado sobre o [#6](https://github.com/klsio22/generate-curriculum-professional/pull/6)) |
-| Componentes com Ant Design | [componentes-plan.md](componentes-plan.md) | [componentes-todo.md](componentes-todo.md) | Concluído | [#8](https://github.com/klsio22/generate-curriculum-professional/pull/8) |
-| Importar currículo em PDF | [pdf-import-plan.md](pdf-import-plan.md) | [pdf-import-todo.md](pdf-import-todo.md) | Concluído | [#10](https://github.com/klsio22/generate-curriculum-professional/pull/10) |
-| Tradução, histórico e chat de ajustes com IA | [ai-refine-plan.md](ai-refine-plan.md) | [ai-refine-todo.md](ai-refine-todo.md) | Concluído, com 2 itens para o futuro | [#12](https://github.com/klsio22/generate-curriculum-professional/pull/12), [#13](https://github.com/klsio22/generate-curriculum-professional/pull/13), [#14](https://github.com/klsio22/generate-curriculum-professional/pull/14) |
-| Funções que montam JSX dentro dos componentes | [code-structure-plan.md](code-structure-plan.md) | no próprio plano | Concluído | commits direto na `main` (`1f0f64a`, `cb8a043`, `a1e8b8f`) |
-| Verificação de ATS | [ats-check-plan.md](ats-check-plan.md) | no próprio plano | Concluído | [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15) |
-| Organização por camadas (versão leve) | [architecture-plan.md](architecture-plan.md) | no próprio plano | Planejado, nada feito | — |
-| CI com GitHub Actions | — | — | Concluído | [#17](https://github.com/klsio22/generate-curriculum-professional/pull/17) |
-| Acabamento do repositório (README, licença, prints, dependências) | | | Em revisão | `chore/repo-polish` |
-| Registro do uso de IA e versionamento das specs | — | — | Concluído | [#16](https://github.com/klsio22/generate-curriculum-professional/pull/16) |
+| [001](001-ai-job-tailoring/spec.md) | Tailor a resume to a job with AI (BYOK, no back-end) | [todo.md](001-ai-job-tailoring/todo.md) | Done | [#7](https://github.com/klsio22/generate-curriculum-professional/pull/7) (stacked on [#6](https://github.com/klsio22/generate-curriculum-professional/pull/6)) |
+| [002](002-antd-components/spec.md) | Components with Ant Design | [todo.md](002-antd-components/todo.md) | Done | [#8](https://github.com/klsio22/generate-curriculum-professional/pull/8) |
+| [003](003-pdf-import/spec.md) | Import a resume from PDF | [todo.md](003-pdf-import/todo.md) | Done | [#10](https://github.com/klsio22/generate-curriculum-professional/pull/10) |
+| [004](004-ai-refine/spec.md) | Translation, history and an AI adjustment chat | [todo.md](004-ai-refine/todo.md) | Done, with 2 items for the future | [#12](https://github.com/klsio22/generate-curriculum-professional/pull/12), [#13](https://github.com/klsio22/generate-curriculum-professional/pull/13), [#14](https://github.com/klsio22/generate-curriculum-professional/pull/14) |
+| [005](005-code-structure/spec.md) | Functions that build JSX inside components | in the spec | Done | commits straight to `main` (`1f0f64a`, `cb8a043`, `a1e8b8f`) |
+| [006](006-ats-check/spec.md) | ATS check | in the spec | Done | [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15) |
+| [007](007-architecture-layers/spec.md) | Organization by layers (light version) | in the spec | Not done (not needed now) | |
+| [008](008-pending-items/spec.md) | Pending items from the finished plans and English documentation | in the spec | In progress (documentation done) | `docs/specs-folders` |
 
-Os itens que ficaram em aberto dentro de planos concluídos estão listados em [HANDOFF.md](HANDOFF.md), na seção "Próximos passos".
+Organization work without its own spec, recorded only in [HANDOFF.md](HANDOFF.md):
 
-## Como uma spec é usada
+| Topic | Status | Pull request |
+|---|---|---|
+| AI usage record and versioned specs | Done | [#16](https://github.com/klsio22/generate-curriculum-professional/pull/16) |
+| CI with GitHub Actions | Done | [#17](https://github.com/klsio22/generate-curriculum-professional/pull/17) |
+| Repository polish (README, license, screenshots, dependencies) | Done | [#18](https://github.com/klsio22/generate-curriculum-professional/pull/18) |
+| Numbered spec folders and English documentation | In review | `docs/specs-folders` |
 
-1. **Plano** (`*-plan.md`): contexto, decisões tomadas com o autor, riscos e o que fica fora.
-2. **Tarefas** (`*-todo.md` ou uma seção do plano): cada tarefa tem tamanho (XS a M), critério de aceite e como verificar (`tsc -b`, lint, testes, build).
-3. **Branch e PR**: uma branch por plano, com o título do PR igual ao nome da branch.
-4. **Registro**: as tarefas são marcadas `[x]` conforme os commits entram, e o [HANDOFF.md](HANDOFF.md) diz onde o trabalho parou.
+Items left open inside finished plans are listed in [HANDOFF.md](HANDOFF.md), in the "Next steps" section.
 
-Daqui em diante, specs novas ficam em `specs/NNN-assunto/spec.md`. As antigas mantêm os nomes atuais, porque os planos e os PRs se referem a elas por esses caminhos.
+## How a spec is used
+
+Each spec lives in its own folder, `specs/NNN-topic/`, with a 3 digit number in the order it was created. Only this index and [HANDOFF.md](HANDOFF.md) sit at the root of `specs/`.
+
+1. **Spec** (`NNN-topic/spec.md`): `Status:` line, context, decisions made with the author, risks and what is out of scope. It is drafted in Portuguese for the author's review and switched to English when execution starts.
+2. **Tasks** (`NNN-topic/todo.md` or a section of the spec): each task has a size (XS to M), an acceptance criterion and how to verify it (`tsc -b`, lint, tests, build).
+3. **Branch and PR**: one branch per plan, with the PR title equal to the branch name.
+4. **Record**: tasks are checked `[x]` as the commits go in, and [HANDOFF.md](HANDOFF.md) says where the work stopped.
+
+The old specs had loose names (`plan.md`, `componentes-plan.md` and others) and were moved to the numbered folders on 2026-12-18. The specs and docs were translated into English on 2026-12-19, when the files in `docs/` also got English names. Old PRs on GitHub still mention the previous paths and are written in Portuguese.
