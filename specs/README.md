@@ -14,7 +14,7 @@ Antes de continuar qualquer trabalho, leia o [HANDOFF.md](HANDOFF.md), que regis
 | [004](004-ai-refine/spec.md) | Tradução, histórico e chat de ajustes com IA | [todo.md](004-ai-refine/todo.md) | Concluído, com 2 itens para o futuro | [#12](https://github.com/klsio22/generate-curriculum-professional/pull/12), [#13](https://github.com/klsio22/generate-curriculum-professional/pull/13), [#14](https://github.com/klsio22/generate-curriculum-professional/pull/14) |
 | [005](005-code-structure/spec.md) | Funções que montam JSX dentro dos componentes | na própria spec | Concluído | commits direto na `main` (`1f0f64a`, `cb8a043`, `a1e8b8f`) |
 | [006](006-ats-check/spec.md) | Verificação de ATS | na própria spec | Concluído | [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15) |
-| [007](007-architecture-layers/spec.md) | Organização por camadas (versão leve) | na própria spec | Descartado | |
+| [007](007-architecture-layers/spec.md) | Organização por camadas (versão leve) | na própria spec | Não feito (sem necessidade agora) | |
 | [008](008-pending-items/spec.md) | Pendências dos planos concluídos e documentação em inglês | na própria spec | Planejado, nada feito | |
 
 Trabalhos de organização sem spec própria, registrados só no [HANDOFF.md](HANDOFF.md):

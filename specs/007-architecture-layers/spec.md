@@ -1,6 +1,6 @@
 # Plano: organização por camadas (versão leve)
 
-Status: descartada em 2026-12-19: a estrutura de pastas já foi reorganizada e a spec não é mais necessária. As pendências restantes estão na [008](../008-pending-items/spec.md).
+Status: not done, by the author's decision on 2026-12-19: it does not make sense at this point of the project. See "Why it was not done".
 
 Anotado em 2026-11-18, a partir do modelo de arquitetura que o usuário colou (domain / application / infrastructure / presentation, `index.ts` como API pública do módulo). Nada foi mudado ainda.
 
@@ -32,3 +32,10 @@ React Query, DTOs e mappers de API, `use-cases` e `composition.ts` completos, UR
 - [ ] **Docs** `docs/arquitetura.md`: camadas, regra de importação e o que fica em `shared/`.
 
 Ordem: A1 → A2 → A3 (cada um pequeno, sem mudança de comportamento); A4 e A5 depois, se ainda fizer sentido.
+
+## Why it was not done
+
+- The folder structure has already been reorganized, and what this spec proposed brings no gain now.
+- The app is small (about 12 thousand lines) and has no back-end. Layers, repositories and `domain/` and `ui/` folders would add complexity without solving a concrete problem.
+- It may make sense again if the project grows, for example with a back-end or more features depending on each other.
+- The other pending items went to [008](../008-pending-items/spec.md).
