@@ -142,10 +142,11 @@ If a task is L or larger, it should be broken into smaller tasks. An agent perfo
 
 ## Output Files
 
-- **Plan document:** Save the implementation plan to `specs/plan.md`. This is always a markdown file — design decisions, risks, and open questions don't map cleanly onto individual tracker issues.
+- **Folder:** each plan gets its own folder, `specs/NNN-slug/` (`NNN` = next free 3-digit number, slug in kebab-case without accents). Only `specs/README.md` (index) and `specs/HANDOFF.md` live in the root of `specs/`; never write loose plan or task files there. In this project, `specs/plan.md` and `specs/todo.md` below mean `specs/NNN-slug/spec.md` and `specs/NNN-slug/todo.md`.
+- **Plan document:** Save the implementation plan to `specs/NNN-slug/spec.md`, starting with a `Status:` line, and add a row to `specs/README.md`. This is always a markdown file — design decisions, risks, and open questions don't map cleanly onto individual tracker issues.
 - **Task list:** Record each task in the **task list target** (defined below).
 
-Create the `specs/` directory if it does not exist.
+Create the `specs/NNN-slug/` folder if it does not exist.
 
 **Never overwrite an incomplete plan.** Before writing `specs/plan.md` or `specs/todo.md`, check whether they already exist and still contain unchecked tasks:
 
@@ -158,7 +159,7 @@ The same rule applies to an external task list target: never bulk-close or delet
 
 The task list target is where tasks and checkpoints are recorded. It is defined once, here; every other reference in this skill defers to it.
 
-- **Default: a checklist-style markdown file at `specs/todo.md`.** This is the convention the `/build` command and other downstream tooling expect. Use it unless the project says otherwise.
+- **Default: a checklist-style markdown file at `specs/NNN-slug/todo.md`, next to the plan.** This is the convention the `/build` command and other downstream tooling expect. Use it unless the project says otherwise.
 - **External tracker:** if the project's agent rules (`CLAUDE.md`, `AGENTS.md`, etc.) or the user designate an issue tracker (e.g. GitHub Issues, Jira, Linear, `bd`/beads), create one tracker item per task instead of writing `specs/todo.md`. Map the Step 4 structure onto the tracker's fields: acceptance criteria and verification steps in the item body, dependencies via the tracker's linking mechanism (`bd dep add`, "blocked by", etc.). Record Step 5 checkpoints as tracker items too, or as a checklist in the plan document if the tracker has no natural equivalent.
 
 When using an external tracker, note it in `specs/plan.md` (e.g. "Tasks tracked in Linear project FOO") so downstream steps and future sessions know where to look, and keep the plan document's Task List section as an ordered index of tracker item IDs or links rather than a duplicate checklist.
