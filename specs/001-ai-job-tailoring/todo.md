@@ -24,7 +24,7 @@ Plano completo: [spec.md](spec.md). Branch: `feature/ai-job-tailoring` (PR empil
 - [x] T5 (S) Cobertura de palavras-chave (features/ai/keywords.ts + painel)
 - [x] T6 (S) Metadados do PDF + nome do arquivo
 - [x] T7 (S) Revisão antes/depois por seção
-- [x] T8 (S) Docs (docs/ia-adaptacao-vaga.md, README, textos en)
+- [x] T8 (S) Docs (docs/ai-job-tailoring.md, README, textos en)
 - [x] T9 (M) Backup claro: "Salvar backup"/"Restaurar backup" em menu explicativo; restaurar com prévia + opção "Adicionar" (padrão) ou "Substituir tudo"; feedback acessível no lugar de alert(); features/backup/backup.ts + testes; docs/import-export-json.md (independente da IA, pode ser feita depois da T2)
 
 ### Checkpoint final

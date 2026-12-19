@@ -25,7 +25,7 @@ Fora da conta: `menuItemsFor` (Sidebar) e `columns` (TailorResultView) são conf
 
 ## Achado no `renderDescription`
 
-Os ramos "item dentro de subtítulo" e "parágrafo" usam o mesmo estilo (`styles.bulletItem`). O recuo que `docs/componentes.md` descreve ("lines after it are indented items") não acontece no PDF, e o estado `isInsideSubheading` não muda nada visualmente. Na refatoração, decidir com o usuário: criar um estilo de item recuado (com marcador?) ou simplificar a regra e a documentação.
+Os ramos "item dentro de subtítulo" e "parágrafo" usam o mesmo estilo (`styles.bulletItem`). O recuo que `docs/components.md` descreve ("lines after it are indented items") não acontece no PDF, e o estado `isInsideSubheading` não muda nada visualmente. Na refatoração, decidir com o usuário: criar um estilo de item recuado (com marcador?) ou simplificar a regra e a documentação.
 
 ## Tarefas (branch sugerida: `refactor/pdf-description`)
 
@@ -33,4 +33,4 @@ Os ramos "item dentro de subtítulo" e "parágrafo" usam o mesmo estilo (`styles
 - [x] **R2 (S)** `<Description>` no `CVDocument`, usando `parseDescription`; decidir o estilo do item recuado. Verif.: teste de ida e volta do PDF (`roundTrip.test.tsx`) continua passando; comparar o PDF antes/depois.
 - [x] **R3 (S)** `CVForm`: `field` e `itemGrid` como componentes. Verif.: formulário igual em captura de tela; salvamento ao sair do campo continua funcionando.
 - [x] **R4 (XS)** `BackupMenu`: `itemLabel` fora do componente.
-- [x] Docs: `docs/componentes.md` (CVDocument e CVForm).
+- [x] Docs: `docs/components.md` (CVDocument e CVForm).

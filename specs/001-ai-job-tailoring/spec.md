@@ -114,7 +114,7 @@ Mudanças da T0:
 - Alias `@/` → `src/` em `vite.config.ts` (`resolve.alias`) e `tsconfig.app.json` (`paths`); o Vitest herda do Vite.
 - `main.tsx` passa a importar `@/styles/index.css` e `@/app/App`.
 - Remover `src/assets/react.svg` (resto do template do Vite, não é usado).
-- Atualizar a árvore de pastas no `README.md`, `docs/arquitetura.md` e `docs/componentes.md`.
+- Atualizar a árvore de pastas no `README.md`, `docs/architecture.md` e `docs/components.md`.
 - Sem mudança de comportamento: é só mover arquivos.
 
 ## Arquivos (novos e alterados)
@@ -140,7 +140,7 @@ Alterados:
 - `src/app/App.tsx` — estado dos dois modais novos.
 - `src/types/cv.ts`, `src/i18n/locales/pt-BR.ts`, `src/i18n/locales/en.ts` — campo `meta` e chaves `ai.*`.
 - `package.json` — `vitest` em devDependencies e script `"test": "vitest run"`.
-- `docs/ia-adaptacao-vaga.md` (novo) + `README.md` (linha na tabela de features).
+- `docs/ai-job-tailoring.md` (novo) + `README.md` (linha na tabela de features).
 
 ## Tarefas
 
@@ -161,7 +161,7 @@ Alterados:
 - [ ] **T5 (S) — Cobertura de palavras-chave.** `keywords.ts` + painel no modal (cobertas ✓ com contagem, ausentes ✗ com dica "adicione ao currículo base se você domina"). Verif.: testes com acentos, `C#`, `Node.js`, `CI/CD`.
 - [ ] **T6 (S) — Metadados do PDF + nome do arquivo.** `CVDocument` e `AppHeader`. Aceite: PDF exportado mostra título/autor/assunto/keywords nas propriedades; nome tipo `Nome_Cargo_Empresa.pdf`. Verif.: abrir propriedades do PDF.
 - [ ] **T7 (S) — Revisão antes/depois.** Comparação por seção (objetivo, skills, cada experiência) antes de salvar; botões "Salvar" e "Descartar".
-- [ ] **T8 (S) — Documentação.** `docs/ia-adaptacao-vaga.md` (como obter chave, privacidade, limitações), README, conferir textos em `en`.
+- [ ] **T8 (S) — Documentação.** `docs/ai-job-tailoring.md` (como obter chave, privacidade, limitações), README, conferir textos em `en`.
 - [ ] **T9 (M) — Backup claro (antigo "Importar/Exportar JSON").** Independente da IA; pode ser feita a qualquer momento depois da T2 (reutiliza o `Modal` com `footer`). Detalhes na seção "Backup dos currículos" abaixo. Aceite: (1) um usuário leigo entende para que servem os botões sem saber o que é JSON; (2) importar nunca apaga currículos sem confirmação explícita; (3) feedback sem `alert()`, anunciado por leitor de tela. Verif.: testes de `mergeImportedCVs` (ids repetidos, lista vazia); manual: backup → limpar dados → restaurar; navegação só por teclado; NVDA/Orca lê o resultado.
 
 **Checkpoint final:** todos os critérios de aceite + Definition of Done; abrir PR empilhado de `feature/ai-job-tailoring`.

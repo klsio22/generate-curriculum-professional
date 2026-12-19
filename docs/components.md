@@ -141,7 +141,7 @@ For antd `Dropdown`: when the menu closes and focus was lost (on `<body>` or sti
 
 ## RefineChatDrawer.tsx
 
-See "Adjust in a chat" in `ia-adaptacao-vaga.md`. An antd `Drawer` from the right: intro, the job used as context, suggestions to start, "I have …" shortcuts, the conversation (`role="log"`, announced politely), each AI answer with its proposal (`ResumeComparison` of the changed sections, Apply / Discard) and its declared facts, and a message box at the bottom (Enter sends, Shift+Enter adds a line, Cancel while waiting). The conversation is saved per resume in this browser (`chatHistory.ts`, see "Adjust in a chat"), and "Clear conversation" deletes it. The conversation opens scrolled to the latest message: the panel scrolls to the end after its opening animation (`afterOpenChange`) and after each new message.
+See "Adjust in a chat" in `ai-job-tailoring.md`. An antd `Drawer` from the right: intro, the job used as context, suggestions to start, "I have …" shortcuts, the conversation (`role="log"`, announced politely), each AI answer with its proposal (`ResumeComparison` of the changed sections, Apply / Discard) and its declared facts, and a message box at the bottom (Enter sends, Shift+Enter adds a line, Cancel while waiting). The conversation is saved per resume in this browser (`chatHistory.ts`, see "Adjust in a chat"), and "Clear conversation" deletes it. The conversation opens scrolled to the latest message: the panel scrolls to the end after its opening animation (`afterOpenChange`) and after each new message.
 
 ## AtsDrawer.tsx
 
@@ -151,7 +151,7 @@ When something fails, a "Fixes" box under the summary offers "Fix automatically 
 
 ## HistoryDrawer.tsx
 
-See the "History" section of `ia-adaptacao-vaga.md`. An antd `Drawer` from the right with one `Collapse` panel per entry (newest open): icon and title by kind, date and model, then job details, the AI's changes, the job posting (collapsed), the before/after (`ResumeComparison` with `compareResumes`, which pairs experiences and education by id) and "Restore this version" with a `modal.confirm`.
+See the "History" section of `ai-job-tailoring.md`. An antd `Drawer` from the right with one `Collapse` panel per entry (newest open): icon and title by kind, date and model, then job details, the AI's changes, the job posting (collapsed), the before/after (`ResumeComparison` with `compareResumes`, which pairs experiences and education by id) and "Restore this version" with a `modal.confirm`.
 
 ## BackupMenu.tsx / RestoreBackupModal.tsx
 
@@ -163,11 +163,11 @@ Each menu item shows a title and a short help line (`MenuItemLabel.tsx`, colored
 
 ## ImportPdfModal.tsx
 
-See `importar-pdf.md`. While the PDF is read it shows a progress message; then the resume name (editable), what was found in each field (antd `Descriptions`) and, collapsed, the text that did not go into any field. "Create resume" adds a new resume; nothing existing changes.
+See `pdf-import.md`. While the PDF is read it shows a progress message; then the resume name (editable), what was found in each field (antd `Descriptions`) and, collapsed, the text that did not go into any field. "Create resume" adds a new resume; nothing existing changes.
 
 ## AISettingsDrawer.tsx / ModelCombobox.tsx / TailorJobModal.tsx / TailorResultView.tsx
 
-See `ia-adaptacao-vaga.md`. Settings: provider, key, model, connection test, forget key. The settings open in an antd `Drawer` from the right; when opened from "Tailor to a job", closing or saving goes back there. The key field keeps its own show/hide button (`aria-pressed`) because the eye icon of `Input.Password` cannot be reached with the keyboard. `ModelCombobox` is an antd `AutoComplete`: options grouped by company, rich rows drawn with `optionRender` (the field itself shows the plain id), filtering done in code by name, id and company, Enter picks the first match, Escape closes only the list. Tailoring (antd `Modal`): `Steps` for job → analysis → result, `Descriptions`, keyword `Tag`s, coverage `Table` and before/after `Collapse` (`ResumeComparison`, shared with the translation dialog).
+See `ai-job-tailoring.md`. Settings: provider, key, model, connection test, forget key. The settings open in an antd `Drawer` from the right; when opened from "Tailor to a job", closing or saving goes back there. The key field keeps its own show/hide button (`aria-pressed`) because the eye icon of `Input.Password` cannot be reached with the keyboard. `ModelCombobox` is an antd `AutoComplete`: options grouped by company, rich rows drawn with `optionRender` (the field itself shows the plain id), filtering done in code by name, id and company, Enter picks the first match, Escape closes only the list. Tailoring (antd `Modal`): `Steps` for job → analysis → result, `Descriptions`, keyword `Tag`s, coverage `Table` and before/after `Collapse` (`ResumeComparison`, shared with the translation dialog).
 
 `TranslateModal.tsx`: intro (what is translated, what stays, that a copy is created) → translating (cancel) → before/after of every section and the new name → "Save as new resume". If AI is not configured, it offers the settings and comes back when they close.
 

@@ -33,10 +33,10 @@ Source files in this project have **no comments**. Names and structure say what 
 1. **Make the code say it.** Rename the prop, variable or function, extract a well-named helper, or use a clearer type. This removes almost every comment.
 2. **Most comments are simply deleted.** A comment that repeats the name (`onError` → "Called when the PDF could not be built") adds nothing.
 3. **Non-obvious behavior or a real "why"** (a workaround, a provider quirk, a rule the user sees) goes in the matching file in `docs/`:
-   - `docs/componentes.md`: components, hooks, UI rules (antd, focus, PDF preview and layout)
-   - `docs/arquitetura.md`: folder structure, data flow, persistence
-   - `docs/dependencias.md`: libraries and build setup (`vite.config.ts`)
-   - `docs/ia-adaptacao-vaga.md`: AI providers, prompts, parsing and its guards
+   - `docs/components.md`: components, hooks, UI rules (antd, focus, PDF preview and layout)
+   - `docs/architecture.md`: folder structure, data flow, persistence
+   - `docs/dependencies.md`: libraries and build setup (`vite.config.ts`)
+   - `docs/ai-job-tailoring.md`: AI providers, prompts, parsing and its guards
    - `docs/import-export-json.md`: backup format and restore
    Before adding, check the doc already covers it; usually it does.
 4. **Behavior that must not regress** is better kept as a test than as prose.

@@ -46,7 +46,7 @@ Atualizado em 2026-12-19.
 
 ### Registro do uso de IA e versionamento das specs: CONCLUÍDA
 
-- **Feito:** `specs/` e `.claude/skills/` e `.claude/references/` passam a ser versionados, enquanto `.claude/worktrees/` e `.claude/settings.local.json` continuam ignorados. Criados [README.md](README.md) (índice com status), este handoff e [docs/uso-de-ia.md](../docs/uso-de-ia.md).
+- **Feito:** `specs/` e `.claude/skills/` e `.claude/references/` passam a ser versionados, enquanto `.claude/worktrees/` e `.claude/settings.local.json` continuam ignorados. Criados [README.md](README.md) (índice com status), este handoff e [docs/ai-usage.md](../docs/ai-usage.md).
 - **Merge:** entrou na `main` pelo [#16](https://github.com/klsio22/generate-curriculum-professional/pull/16).
 
 ## Próximos passos

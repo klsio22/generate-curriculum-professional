@@ -69,7 +69,7 @@ Plano: [spec.md](spec.md). Verificação padrão de cada tarefa: `npx tsc -b`, `
 
 ### Checkpoint 3
 - [x] Verificação padrão ok; fluxo vaga → adaptação → lacuna → chat → aplicar conferido no navegador com IA simulada
-- [x] Docs: `docs/ia-adaptacao-vaga.md`, `docs/componentes.md`, README
+- [x] Docs: `docs/ai-job-tailoring.md`, `docs/components.md`, README
 - [x] PR #14 `feature/ai-refine-chat` aberta, empilhada sobre a #13
 - [x] Conferir as três etapas com chave real (usuário)
 - [x] Revisão e merge de #12 → #13 → #14 (usuário)

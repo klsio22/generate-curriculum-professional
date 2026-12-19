@@ -10,7 +10,7 @@ Anotado em 2026-12-19. Junta numa spec só o que sobrou das specs 001 a 007. Est
 - A 007 (organização por camadas) foi descartada: a estrutura de pastas já foi reorganizada e ela não é mais necessária.
 - `index.html` tem `lang="en"` fixo e não acompanha o idioma escolhido no app.
 - O preview do PDF usa o visualizador do navegador dentro de um iframe: fundo escuro e sem controle de zoom e página.
-- As specs, o `specs/README.md`, o `HANDOFF.md` e o `docs/uso-de-ia.md` estão em português, e vários arquivos de `docs/` têm nome em português.
+- As specs, o `specs/README.md`, o `HANDOFF.md` e o `docs/ai-usage.md` estão em português, e vários arquivos de `docs/` têm nome em português.
 
 ## Tarefas (branch sugerida: `chore/pending-items`)
 
@@ -27,8 +27,8 @@ Anotado em 2026-12-19. Junta numa spec só o que sobrou das specs 001 a 007. Est
 
 ### Documentação em inglês
 
-- [ ] **P6 (M)** Traduzir para inglês as specs 001 a 008 (`spec.md` e `todo.md`), o `specs/README.md`, o `specs/HANDOFF.md` e o `docs/uso-de-ia.md`.
-- [ ] **P7 (S)** Renomear os arquivos de `docs/` com nome em português (`arquitetura.md`, `componentes.md`, `dependencias.md`, `ia-adaptacao-vaga.md`, `importar-pdf.md`, `uso-de-ia.md`) e corrigir os links. Depende da decisão abaixo.
+- [ ] **P6 (M)** Traduzir para inglês as specs 001 a 008 (`spec.md` e `todo.md`), o `specs/README.md`, o `specs/HANDOFF.md` e o `docs/ai-usage.md`.
+- [ ] **P7 (S)** Renomear os arquivos de `docs/` com nome em português (`architecture.md`, `components.md`, `dependencies.md`, `ai-job-tailoring.md`, `pdf-import.md`, `ai-usage.md`) e corrigir os links. Depende da decisão abaixo.
 - [ ] **P8 (XS)** Skill `open-pr`: descrição do PR em inglês. Depende da decisão abaixo.
 
 ## Decisões em aberto

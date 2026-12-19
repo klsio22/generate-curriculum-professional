@@ -6,5 +6,5 @@ Plano: [spec.md](spec.md). Branch: `feature/pdf-import`.
 - [x] T2 `parseResume`: cabeçalho e contato, seções, entradas, datas; testes unitários
 - [x] T3 Teste de ida e volta com PDF gerado pelo `CVDocument` (PT e EN)
 - [x] T4 `ImportPdfModal` + item no menu Backup + i18n
-- [x] T5 Docs (`docs/importar-pdf.md`, componentes, dependências, README)
+- [x] T5 Docs (`docs/pdf-import.md`, componentes, dependências, README)
 - [x] T6 Verificação no navegador (PDF do app, PDF de outro layout, PDF sem texto)

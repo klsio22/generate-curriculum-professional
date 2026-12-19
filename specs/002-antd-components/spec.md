@@ -61,7 +61,7 @@ Custos (medidos na tarefa A1 antes de seguir):
 **Checkpoint 2:** fluxo completo no navegador (editar, trocar de currículo, PDF, backup, configurar IA, adaptar para vaga), incluindo só teclado; capturas antes/depois.
 
 ### Fase 3: manter
-- **A8 (XS) — Lint e documentação.** Regra `no-restricted-syntax`; `docs/componentes.md` e `docs/dependencias.md` atualizados.
+- **A8 (XS) — Lint e documentação.** Regra `no-restricted-syntax`; `docs/components.md` e `docs/dependencies.md` atualizados.
 
 **Checkpoint final:** testes, lint, build, Definition of Done; você revisa e decide o commit (`/commit`).
 

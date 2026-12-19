@@ -2,7 +2,7 @@
 
 Este projeto foi desenvolvido com apoio de assistentes de IA para programação. Este documento registra como eles foram usados, que regras seguiram e onde fica a revisão humana. O objetivo é deixar o processo transparente para quem avalia o código.
 
-> Não confundir com a funcionalidade "Adaptar para vaga", em que o **usuário do app** usa uma IA com a própria chave. Ela está descrita em [ia-adaptacao-vaga.md](ia-adaptacao-vaga.md).
+> Não confundir com a funcionalidade "Adaptar para vaga", em que o **usuário do app** usa uma IA com a própria chave. Ela está descrita em [ai-job-tailoring.md](ai-job-tailoring.md).
 
 ## Ferramentas
 

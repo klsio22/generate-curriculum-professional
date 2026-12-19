@@ -1,6 +1,6 @@
 # Specs
 
-Planos escritos antes de cada funcionalidade, com as tarefas marcadas conforme foram feitas. Cada plano virou uma branch e um pull request. Como esses documentos guiam o trabalho com IA, eles estão explicados em [docs/uso-de-ia.md](../docs/uso-de-ia.md).
+Planos escritos antes de cada funcionalidade, com as tarefas marcadas conforme foram feitas. Cada plano virou uma branch e um pull request. Como esses documentos guiam o trabalho com IA, eles estão explicados em [docs/ai-usage.md](../docs/ai-usage.md).
 
 Antes de continuar qualquer trabalho, leia o [HANDOFF.md](HANDOFF.md), que registra onde a última tarefa parou.
 

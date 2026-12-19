@@ -16,7 +16,7 @@ React Query, DTOs e mappers de API, `use-cases` e `composition.ts` completos, UR
 
 ## Problemas encontrados
 
-- `docs/arquitetura.md` diz que uma feature não importa de outra, mas há 12 importações cruzadas e um ciclo `ai` ↔ `history`:
+- `docs/architecture.md` diz que uma feature não importa de outra, mas há 12 importações cruzadas e um ciclo `ai` ↔ `history`:
   - `ai` → `history/history` (`ResumeContent`, `contentOf`) em `chatHistory`, `RefineChatDrawer`, `TailorJobModal`, `TranslateModal`;
   - `history` → `ai` (`compareResumes`, `ResumeComparison`, `types`);
   - `backup` → `history/history`; `pdf-import` (testes) → `pdf`, `cv-editor`.
@@ -29,7 +29,7 @@ React Query, DTOs e mappers de API, `use-cases` e `composition.ts` completos, UR
 - [ ] **A3 (XS)** Regra no ESLint (`no-restricted-imports`, já usado no projeto) proibindo `@/features/*/*` fora da própria feature. Testes podem ser exceção.
 - [ ] **A4 (M)** Porta de armazenamento: `shared/storage` com `readJSON` / `writeJSON` (quota, JSON inválido) e cada feature com seu repositório (`cvRepository`, `historyRepository`, `chatRepository`, `settingsRepository`). Os hooks passam a usar o repositório; testes usam um armazenamento em memória.
 - [ ] **A5 (S)** Separar `domain` e `ui` dentro das features maiores (`ai`, `pdf-import`), só onde já há mistura: arquivos puros em `domain/`, componentes em `ui/`. Sem pasta vazia por convenção.
-- [ ] **Docs** `docs/arquitetura.md`: camadas, regra de importação e o que fica em `shared/`.
+- [ ] **Docs** `docs/architecture.md`: camadas, regra de importação e o que fica em `shared/`.
 
 Ordem: A1 → A2 → A3 (cada um pequeno, sem mudança de comportamento); A4 e A5 depois, se ainda fizer sentido.
 

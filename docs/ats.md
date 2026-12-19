@@ -73,4 +73,4 @@ The PDF layout already meets the format side: one column, real selectable text, 
 
 ## What it does not cover
 
-- The keywords of a specific job: use "Tailor to a job" (`ia-adaptacao-vaga.md`), which shows the coverage.
+- The keywords of a specific job: use "Tailor to a job" (`ai-job-tailoring.md`), which shows the coverage.
