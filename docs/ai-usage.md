@@ -1,50 +1,50 @@
-# Uso de IA no desenvolvimento
+# Use of AI in development
 
-Este projeto foi desenvolvido com apoio de assistentes de IA para programação. Este documento registra como eles foram usados, que regras seguiram e onde fica a revisão humana. O objetivo é deixar o processo transparente para quem avalia o código.
+This project was built with the help of AI coding assistants. This document records how they were used, which rules they followed and where human review happens. The goal is to make the process transparent for anyone who evaluates the code.
 
-> Não confundir com a funcionalidade "Adaptar para vaga", em que o **usuário do app** usa uma IA com a própria chave. Ela está descrita em [ai-job-tailoring.md](ai-job-tailoring.md).
+> Not to be confused with the "Tailor to a job" feature, in which the **app's user** uses an AI with their own key. That feature is described in [ai-job-tailoring.md](ai-job-tailoring.md).
 
-## Ferramentas
+## Tools
 
-| Ferramenta | Uso |
+| Tool | Use |
 |---|---|
-| Claude Code (Anthropic) | Planejamento das specs, implementação, testes, revisão de código e documentação |
-| Cursor | Edição assistida no editor |
+| Claude Code (Anthropic) | Planning the specs, implementation, tests, code review and documentation |
+| Cursor | Assisted editing in the editor |
 
-## Fluxo de trabalho
+## Workflow
 
-Cada funcionalidade passou pelas mesmas etapas:
+Every feature went through the same steps:
 
-1. **Spec antes do código.** O autor descreve o que quer e a IA escreve um plano em [`specs/`](../specs/README.md): contexto, decisões, riscos e tarefas pequenas com critério de aceite. As decisões de produto ficam registradas como "decidido com o usuário".
-2. **Revisão do plano.** O autor aprova, corrige ou corta o plano antes de qualquer código.
-3. **Implementação em branch própria.** Uma branch por plano. Quando a branch não é a que está aberta no editor, o trabalho vai para uma worktree em `.claude/worktrees/`, para não mexer na pasta principal.
-4. **Verificação a cada tarefa.** `tsc -b`, `npm run lint`, `npm test` e `npm run build`, mais SonarQube nos arquivos alterados. Fluxos de tela são conferidos no navegador.
-5. **Commits e PR.** Commits convencionais, um por assunto, e um pull request com o que muda e como foi testado. O autor revisa e faz o merge. O [CI](../.github/workflows/ci.yml) roda as mesmas verificações em cada PR.
-6. **Registro.** As tarefas são marcadas nas specs e o [`specs/HANDOFF.md`](../specs/HANDOFF.md) diz onde o trabalho parou, para a próxima sessão continuar sem perder contexto.
+1. **Spec before code.** The author describes what they want and the AI writes a plan in [`specs/`](../specs/README.md): context, decisions, risks and small tasks with acceptance criteria. Product decisions are recorded as "decided with the user".
+2. **Plan review.** The author approves, corrects or cuts the plan before any code is written.
+3. **Implementation in its own branch.** One branch per plan. When the branch is not the one open in the editor, the work goes to a worktree in `.claude/worktrees/`, so the main folder is not touched.
+4. **Verification on every task.** `tsc -b`, `npm run lint`, `npm test` and `npm run build`, plus SonarQube on the changed files. Screen flows are checked in the browser.
+5. **Commits and PR.** Conventional commits, one per topic, and a pull request describing what changes and how it was tested. The author reviews and merges. The [CI](../.github/workflows/ci.yml) runs the same checks on every PR.
+6. **Record.** Tasks are checked off in the specs, and [`specs/HANDOFF.md`](../specs/HANDOFF.md) says where the work stopped, so the next session can continue without losing context.
 
-## Regras do projeto para a IA
+## Project rules for the AI
 
-As regras ficam versionadas em [`.claude/skills/`](../.claude/skills/), como instruções que o assistente carrega quando a tarefa pede:
+The rules are versioned in [`.claude/skills/`](../.claude/skills/), as instructions the assistant loads when a task calls for them:
 
-| Skill | O que garante |
+| Skill | What it ensures |
 |---|---|
-| `planning-and-task-breakdown` | Planos divididos em tarefas pequenas, ordenadas e verificáveis |
-| `no-code-comments` | Código sem comentários: nomes e estrutura explicam a intenção |
-| `sonar-check` | Nenhum apontamento do SonarQube nos arquivos alterados |
-| `git-worktree` | Worktrees só dentro de `.claude/worktrees/`, sem misturar branches |
-| `commit` | Commits separados por assunto, só quando o autor pede |
-| `open-pr` | PR com título igual ao nome da branch e descrição com testes feitos |
+| `planning-and-task-breakdown` | Plans split into small, ordered and verifiable tasks |
+| `no-code-comments` | Code without comments: names and structure explain the intent |
+| `sonar-check` | No SonarQube issues in the changed files |
+| `git-worktree` | Worktrees only inside `.claude/worktrees/`, without mixing branches |
+| `commit` | Commits split by topic, only when the author asks |
+| `open-pr` | PR title equal to the branch name, and a description with the tests that were run |
 
-A [definição de pronto](../.claude/references/definition-of-done.md) vale para toda mudança: critérios de aceite atendidos, testes passando, lint limpo e docs atualizadas.
+The [definition of done](../.claude/references/definition-of-done.md) applies to every change: acceptance criteria met, tests passing, clean lint and updated docs.
 
-## Revisão humana e autoria
+## Human review and authorship
 
-- Nenhuma mudança entra sem a aprovação do autor: o plano é aprovado antes, e o merge é feito pelo autor.
-- Os commits levam só a identidade do autor, sem coautoria de IA. A responsabilidade pelo código é do autor.
-- A IA não faz merge, não força push e não publica nada sem pedido explícito.
+- No change goes in without the author's approval: the plan is approved first, and the author does the merge.
+- Commits carry only the author's identity, with no AI co-authorship. The author is responsible for the code.
+- The AI does not merge, does not force push and does not publish anything without an explicit request.
 
-## Limites e cuidados
+## Limits and precautions
 
-- **Código gerado pode estar errado.** Por isso cada tarefa tem teste automático e critério de aceite, e o CI bloqueia o que não passa.
-- **Segurança.** O código segue a OWASP (Top 10 e LLM Top 10). Exemplos: a chave de API do usuário fica só no navegador e nunca é registrada em log, e o CI roda com permissão só de leitura.
-- **Dados pessoais.** Nenhum currículo real foi usado nos testes. O currículo de exemplo é fictício.
+- **Generated code can be wrong.** That is why every task has automated tests and acceptance criteria, and the CI blocks what does not pass.
+- **Security.** The code follows OWASP (Top 10 and LLM Top 10). For example, the user's API key stays only in the browser and is never logged, and the CI runs with read-only permissions.
+- **Personal data.** No real resume was used in the tests. The sample resume is fictional.

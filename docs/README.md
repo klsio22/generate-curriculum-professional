@@ -10,7 +10,7 @@ This directory centralizes the technical documentation for the resume generator 
 - [Backup (save and restore)](./import-export-json.md)
 - [Tailor a resume to a job (AI)](./ai-job-tailoring.md)
 - [Import a resume from PDF](./pdf-import.md)
-- [How AI was used to build this project (pt-BR)](./ai-usage.md)
+- [How AI was used to build this project](./ai-usage.md)
 - [ATS readiness](./ats.md)
 
 ## Scope
