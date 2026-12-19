@@ -1,6 +1,6 @@
 # TODO — Tradução, histórico e chat de ajustes com IA
 
-Plano: `specs/ai-refine-plan.md`. Verificação padrão de cada tarefa: `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`, Sonar nos arquivos alterados.
+Plano: [spec.md](spec.md). Verificação padrão de cada tarefa: `npx tsc -b`, `npm run lint`, `npm test`, `npm run build`, Sonar nos arquivos alterados.
 
 ## Fase 1 — Idioma e tradução (`feature/resume-translation`)
 
@@ -77,5 +77,5 @@ Plano: `specs/ai-refine-plan.md`. Verificação padrão de cada tarefa: `npx tsc
 ## Pendências anotadas
 - [x] Nome das cópias traduzidas acumula sufixos ("Nome (Português) (English)"): trocar o sufixo de idioma anterior em vez de somar (feito na #14)
 - [x] Histórico de cópias feitas antes da #13 fica vazio (esperado; não há como reconstruir)
-- [ ] Refatoração das funções que montam JSX dentro de componentes: `specs/code-structure-plan.md`
+- [ ] Refatoração das funções que montam JSX dentro de componentes: [005-code-structure](../005-code-structure/spec.md)
 - [ ] Preview com visualizador próprio (`pdfjs-dist`, já usado na importação) em vez do visualizador nativo do navegador: fundo claro (#F4F4F5) com sombra na folha, e a pílula de zoom e página (- 100% + | Pág 1/2) pedida antes. O fundo escuro atual vem do visualizador do Chrome dentro do iframe e não muda com CSS.

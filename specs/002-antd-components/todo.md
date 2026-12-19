@@ -1,6 +1,6 @@
 # Todo: componentizar a interface com Ant Design
 
-Plano: `specs/componentes-plan.md`
+Plano: [spec.md](spec.md)
 
 ## Fase 1: base
 - [x] A1 (M) Instalar e configurar antd (provider, camadas CSS, tema, locale, remover daisyUI) + botões do header como prova

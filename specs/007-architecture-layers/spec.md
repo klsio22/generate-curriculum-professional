@@ -1,5 +1,7 @@
 # Plano: organização por camadas (versão leve)
 
+Status: planejada, nada feito (tarefas A1 a A5 neste arquivo).
+
 Anotado em 2026-11-18, a partir do modelo de arquitetura que o usuário colou (domain / application / infrastructure / presentation, `index.ts` como API pública do módulo). Nada foi mudado ainda.
 
 ## O que já existe

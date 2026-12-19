@@ -1,6 +1,6 @@
 # TODO — Adaptar currículo para vaga com IA
 
-Plano completo: `specs/plan.md`. Branch: `feature/ai-job-tailoring` (PR empilhado sobre `chore/update-dependencies`, PR #6).
+Plano completo: [spec.md](spec.md). Branch: `feature/ai-job-tailoring` (PR empilhado sobre `chore/update-dependencies`, PR #6).
 
 ## Fase 1 — Fundação
 - [x] T0 (M) Reorganizar src/ por funcionalidade: só main.tsx na raiz; app/, features/ (cv-editor, pdf, backup, ai), shared/, styles/, types/; alias @/; remover assets/react.svg; atualizar README e docs (commit próprio, sem mudar comportamento)

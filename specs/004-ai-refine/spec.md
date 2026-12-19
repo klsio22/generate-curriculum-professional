@@ -1,6 +1,8 @@
 # Plano: tradução, histórico e chat de ajustes com IA
 
-Tarefas: `specs/ai-refine-todo.md`. Parte da `main` depois do merge da #11 (`fix/resume-adjustments`).
+Status: OK, concluída nos [#12](https://github.com/klsio22/generate-curriculum-professional/pull/12), [#13](https://github.com/klsio22/generate-curriculum-professional/pull/13) e [#14](https://github.com/klsio22/generate-curriculum-professional/pull/14), com 2 itens para o futuro em [todo.md](todo.md).
+
+Tarefas: [todo.md](todo.md). Parte da `main` depois do merge da #11 (`fix/resume-adjustments`).
 
 ## Visão geral
 

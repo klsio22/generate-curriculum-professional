@@ -2,14 +2,23 @@
 
 Passagem de bastão entre sessões e agentes. Leia antes de começar e registre aqui o fim de cada tarefa.
 
-## Estado em 2026-12-18
+Atualizado em 2026-12-18.
+
+## Agora
 
 - A `main` tem todas as funcionalidades dos planos marcados como concluídos em [README.md](README.md). A última foi a verificação de ATS ([#15](https://github.com/klsio22/generate-curriculum-professional/pull/15)), seguida do registro do uso de IA ([#16](https://github.com/klsio22/generate-curriculum-professional/pull/16)) e do CI ([#17](https://github.com/klsio22/generate-curriculum-professional/pull/17)).
-- O PR `chore/repo-polish` está aberto para revisão.
+- O acabamento do repositório entrou pelo [#18](https://github.com/klsio22/generate-curriculum-professional/pull/18). O CI passou na `main`.
+- O PR `docs/specs-folders` (specs em pastas numeradas) está aberto para revisão.
 
 ## Tarefas
 
-### Acabamento do repositório (`chore/repo-polish`): CONCLUÍDA (aguardando revisão no PR)
+### Specs em pastas numeradas (`docs/specs-folders`): CONCLUÍDA (aguardando revisão no PR)
+
+- **Feito:** as 7 specs soltas em `specs/` foram movidas com `git mv` para `001-ai-job-tailoring` a `007-architecture-layers`, cada uma com `spec.md` (o antigo `*-plan.md`) e, quando havia, `todo.md`. Cada `spec.md` ganhou a linha `Status:`, que o hook global de início de sessão lê. Os caminhos internos e o índice ([README.md](README.md)) foram corrigidos. Este handoff passou a ter a seção "Agora". A skill do projeto `.claude/skills/planning-and-task-breakdown` agora grava em `specs/NNN-assunto/spec.md` e `todo.md`, para não espalhar arquivos de novo.
+- **Verificado:** nenhum link relativo quebrado dentro de `specs/`; `~/.claude/skills/spec/scripts/status.sh` lista as 7 specs; lint e testes.
+- **Falta:** o autor revisar e fazer o merge do PR `docs/specs-folders`.
+
+### Acabamento do repositório (`chore/repo-polish`): CONCLUÍDA
 
 - **Feito:**
   - README: clone com a URL real (`klsio22/generate-curriculum-professional`) e link para o novo arquivo [LICENSE](../LICENSE) (MIT, 2024, Klesio).
@@ -18,7 +27,7 @@ Passagem de bastão entre sessões e agentes. Leia antes de começar e registre 
   - GitHub: descrição e tópicos do repositório preenchidos.
 - **Verificado:** `tsc -b`, lint, 200 testes em 22 arquivos e build. No app (`vite preview`), troca de idioma PT/EN e análise de ATS funcionando.
 - **Prints:** os originais e o script de captura (Chrome headless pelo protocolo de depuração, sem instalar nada) ficam em `.tmp/screenshots/`, que é ignorada pelo git.
-- **Falta:** o autor revisar e fazer o merge do PR `chore/repo-polish`.
+- **Merge:** entrou na `main` pelo [#18](https://github.com/klsio22/generate-curriculum-professional/pull/18).
 
 ### CI com GitHub Actions: CONCLUÍDA
 
@@ -37,8 +46,8 @@ Passagem de bastão entre sessões e agentes. Leia antes de começar e registre 
 
 Pendências que sobraram dos planos concluídos:
 
-- [ ] `index.html` com `lang="en"` fixo; deveria acompanhar o idioma escolhido ([todo.md](todo.md)).
-- [ ] Testar "Adaptar para vaga" e "Corrigir com a IA" do ATS com uma chave real de IA ([todo.md](todo.md), [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15)).
-- [ ] Preview com visualizador próprio (`pdfjs-dist`) em vez do visualizador do navegador ([ai-refine-todo.md](ai-refine-todo.md)).
-- [ ] Organização por camadas, tarefas A1 a A5 ([architecture-plan.md](architecture-plan.md)).
+- [ ] `index.html` com `lang="en"` fixo; deveria acompanhar o idioma escolhido ([001/todo.md](001-ai-job-tailoring/todo.md)).
+- [ ] Testar "Adaptar para vaga" e "Corrigir com a IA" do ATS com uma chave real de IA ([001/todo.md](001-ai-job-tailoring/todo.md), [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15)).
+- [ ] Preview com visualizador próprio (`pdfjs-dist`) em vez do visualizador do navegador ([004/todo.md](004-ai-refine/todo.md)).
+- [ ] Organização por camadas, tarefas A1 a A5 ([007/spec.md](007-architecture-layers/spec.md)).
 - [ ] Padrões do repositório: `CONTRIBUTING.md`, templates de PR e de issue, Dependabot e cobertura de testes no CI.

@@ -1,5 +1,7 @@
 # Plano: componentizar a interface com Ant Design
 
+Status: OK, concluída no [#8](https://github.com/klsio22/generate-curriculum-professional/pull/8). Tarefas em [todo.md](todo.md).
+
 ## Visão geral
 
 Hoje cada tela monta `<button>`, `<input>`, `<label>`, `<select>` e `<textarea>` na mão, copiando as mesmas classes do Tailwind:

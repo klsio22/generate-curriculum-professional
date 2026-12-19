@@ -1,5 +1,7 @@
 # Plano: Importar currículo em PDF
 
+Status: OK, concluída no [#10](https://github.com/klsio22/generate-curriculum-professional/pull/10). Tarefas em [todo.md](todo.md).
+
 Branch: `feature/pdf-import` (a partir da `main`, depois do merge da #8). PR com título `feature/pdf-import`.
 
 ## Objetivo

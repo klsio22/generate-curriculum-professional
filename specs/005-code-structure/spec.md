@@ -1,5 +1,7 @@
 # Plano (futuro): funções que montam JSX dentro dos componentes
 
+Status: OK, concluída em commits direto na `main` (`1f0f64a`, `cb8a043`, `a1e8b8f`).
+
 Anotado em 2026-11-18, a pedido do usuário, para ver mais à frente. Nada foi mudado ainda.
 
 ## Contexto

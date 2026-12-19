@@ -1,5 +1,7 @@
 # Spec (próxima PR): Verificação de ATS
 
+Status: OK, concluída no [#15](https://github.com/klsio22/generate-curriculum-professional/pull/15).
+
 Branch: `feature/ats-check` (criada em 2026-11-18 a partir da main, worktree `.claude/worktrees/feature-ats-check`). Reaproveita `extractPdf` e `parseResume`.
 
 ## Contexto

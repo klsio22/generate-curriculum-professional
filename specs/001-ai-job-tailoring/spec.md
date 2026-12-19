@@ -1,5 +1,7 @@
 # Plano: Adaptar currículo para uma vaga com IA (via API, sem back-end)
 
+Status: OK, concluída no [#7](https://github.com/klsio22/generate-curriculum-professional/pull/7). Tarefas em [todo.md](todo.md).
+
 ## Contexto
 
 O app hoje é 100% local (React + Vite, dados no `localStorage`) e só edita/exporta currículos manualmente. O objetivo é: o usuário cola a **descrição completa de uma vaga**, e uma IA externa (via API, chamada direto do navegador com a chave do próprio usuário — BYOK) lê a vaga + o **currículo base** e gera um **novo currículo adaptado**, com as palavras-chave da vaga distribuídas de forma natural, sem inventar experiências. Também preenche metadados do PDF e nome do arquivo.

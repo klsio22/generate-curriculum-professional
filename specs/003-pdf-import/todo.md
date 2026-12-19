@@ -1,6 +1,6 @@
 # TODO — Importar currículo em PDF
 
-Plano: `specs/pdf-import-plan.md`. Branch: `feature/pdf-import`.
+Plano: [spec.md](spec.md). Branch: `feature/pdf-import`.
 
 - [x] T1 `pdfjs-dist` + `extractPdf` (linhas, tamanho da fonte, espaço entre linhas, links com texto)
 - [x] T2 `parseResume`: cabeçalho e contato, seções, entradas, datas; testes unitários
